@@ -20,6 +20,11 @@ export const metadata: Metadata = {
   description: "Discover actionable strategies, guides, and insights to leverage artificial intelligence to optimize your life, work, and finances.",
   keywords: ["AI Productivity", "Money Making with AI", "Learning Optimization", "Life Hacks", "Workflow Automation"],
   authors: [{ name: "Kernoly Blog Editor" }],
+  icons: {
+    icon: '/logo.png',
+    shortcut: '/logo.png',
+    apple: '/logo.png',
+  },
   openGraph: {
     title: "Kernoly Blog - AI Productivity, Wealth & Learning Optimization",
     description: "Discover actionable strategies, guides, and insights to leverage artificial intelligence to optimize your life, work, and finances.",

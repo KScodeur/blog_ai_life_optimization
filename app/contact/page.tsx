@@ -149,14 +149,14 @@ export default function ContactPage() {
               <p className="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">
                 Want to skip the form? Reach out directly via our official community coordinates:
               </p>
-              
+
               <div className="space-y-3 pt-2">
                 <a
-                  href="mailto:support@optimizedlife.ai"
+                  href="mailto:support@kernoly.com"
                   className="flex items-center gap-3 text-sm text-zinc-600 hover:text-indigo-600 dark:text-zinc-400 dark:hover:text-indigo-400 transition-colors cursor-pointer"
                 >
                   <Mail className="w-4 h-4 text-zinc-400" />
-                  <span>support@optimizedlife.ai</span>
+                  <span>support@kernoly.com</span>
                 </a>
                 <a
                   href="https://twitter.com"
@@ -165,7 +165,7 @@ export default function ContactPage() {
                   className="flex items-center gap-3 text-sm text-zinc-600 hover:text-indigo-600 dark:text-zinc-400 dark:hover:text-indigo-400 transition-colors cursor-pointer"
                 >
                   <Twitter className="w-4 h-4 text-zinc-400" />
-                  <span>@OptimizedLifeAI</span>
+                  <span>@kernoly</span>
                 </a>
               </div>
             </div>
