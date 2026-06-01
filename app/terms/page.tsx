@@ -3,8 +3,8 @@ import { ArrowLeft, ShieldAlert } from "lucide-react";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Terms of Service | OptimizedLife AI",
-  description: "Read our terms of service to understand your rights and responsibilities when using OptimizedLife AI.",
+  title: "Terms of Service | Kernoly Blog",
+  description: "Read our terms of service to understand your rights and responsibilities when using Kernoly Blog.",
 };
 
 export default function TermsOfService() {
@@ -41,7 +41,7 @@ export default function TermsOfService() {
               1. Acceptance of Terms
             </h2>
             <p>
-              By accessing and using the OptimizedLife AI platform (referred to as the "Service"), you agree to be bound by these Terms of Service. If you do not agree to all of these terms, please do not use the Service.
+              By accessing and using the Kernoly Blog platform (referred to as the "Service"), you agree to be bound by these Terms of Service. If you do not agree to all of these terms, please do not use the Service.
             </p>
           </section>
 
@@ -50,7 +50,7 @@ export default function TermsOfService() {
               2. Intellectual Property
             </h2>
             <p>
-              All content published on this platform, including but not limited to strategy blueprints, AI workflows, articles, illustrations, software, code snippets, and graphic designs, remains the exclusive intellectual property of OptimizedLife AI. You are granted a limited, personal, non-exclusive license to view and implement these strategies for personal, non-commercial use.
+              All content published on this platform, including but not limited to strategy blueprints, AI workflows, articles, illustrations, software, code snippets, and graphic designs, remains the exclusive intellectual property of Kernoly Blog. You are granted a limited, personal, non-exclusive license to view and implement these strategies for personal, non-commercial use.
             </p>
           </section>
 
@@ -64,7 +64,7 @@ export default function TermsOfService() {
             <ul className="list-disc pl-5 space-y-1">
               <li>All blueprints are provided "as is" without warranties of any kind.</li>
               <li>You are solely responsible for testing and auditing any AI workflow, script, or business model before implementation.</li>
-              <li>OptimizedLife AI shall not be liable for any system errors, lost revenue, data loss, or damages resulting from the execution of the strategies found on the platform.</li>
+              <li>Kernoly Blog shall not be liable for any system errors, lost revenue, data loss, or damages resulting from the execution of the strategies found on the platform.</li>
             </ul>
           </section>
 

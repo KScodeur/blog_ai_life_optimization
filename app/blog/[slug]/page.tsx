@@ -187,7 +187,7 @@ Simulated exams prepare you for stress. Use AI to construct custom test batterie
 async function getPost(slug: string) {
   try {
     const supabase = await createClient();
-    
+
     // Fetch post matching slug
     const { data: post } = await supabase
       .from("posts")
@@ -219,13 +219,13 @@ export async function generateMetadata(props: BlogPostProps): Promise<Metadata> 
 
   if (!post) {
     return {
-      title: "Strategy Not Found | OptimizedLife AI",
+      title: "Strategy Not Found | Kernoly Blog",
       description: "This life optimization blueprint was not found.",
     };
   }
 
   return {
-    title: `${post.title} | OptimizedLife AI`,
+    title: `${post.title} | Kernoly Blog`,
     description: post.meta_description,
     keywords: post.seo_keywords || [],
     openGraph: {
@@ -247,9 +247,9 @@ export async function generateMetadata(props: BlogPostProps): Promise<Metadata> 
 // Simple Markdown parser to output clean HTML
 function parseMarkdown(markdown: string): string {
   if (!markdown) return "";
-  
+
   let html = markdown;
-  
+
   // Escaping basic HTML to prevent injection
   html = html
     .replace(/&/g, "&amp;")
@@ -358,7 +358,7 @@ export default async function BlogPostPage(props: BlogPostProps) {
   };
 
   const publishDate = post.published_at || post.scheduled_at || new Date().toISOString();
-  
+
   // JSON-LD structured schema script
   const jsonLd = {
     "@context": "https://schema.org",
@@ -374,7 +374,7 @@ export default async function BlogPostPage(props: BlogPostProps) {
     },
     "publisher": {
       "@type": "Organization",
-      "name": "OptimizedLife AI",
+      "name": "Kernoly Blog",
       "logo": {
         "@type": "ImageObject",
         "url": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=200&auto=format&fit=crop"
@@ -443,7 +443,7 @@ export default async function BlogPostPage(props: BlogPostProps) {
                 <span>{post.views_count} views</span>
               </div>
             </div>
-            
+
             <ShareButton />
           </div>
         </div>

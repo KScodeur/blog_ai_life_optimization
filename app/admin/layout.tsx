@@ -2,14 +2,14 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { logout } from "./login/actions";
-import { 
-  LayoutDashboard, 
-  FileText, 
-  FolderKanban, 
-  Sparkles, 
-  BarChart3, 
-  Globe, 
-  LogOut, 
+import {
+  LayoutDashboard,
+  FileText,
+  FolderKanban,
+  Sparkles,
+  BarChart3,
+  Globe,
+  LogOut,
   Cpu,
   User
 } from "lucide-react";
@@ -98,7 +98,7 @@ export default async function AdminLayout({ children }: AdminLayoutProps) {
         <div className="p-6 border-b border-zinc-200/50 dark:border-zinc-800/40">
           <Link href="/" className="flex items-center gap-2 font-bold text-lg bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-500 bg-clip-text text-transparent">
             <Cpu className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
-            <span>OptimizedLife AI</span>
+            <span>Kernoly Blog</span>
           </Link>
         </div>
 
@@ -114,7 +114,7 @@ export default async function AdminLayout({ children }: AdminLayoutProps) {
               <span>{link.label}</span>
             </Link>
           ))}
-          
+
           <hr className="my-4 border-zinc-200 dark:border-zinc-800" />
 
           <Link

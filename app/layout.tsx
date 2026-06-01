@@ -16,19 +16,19 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "OptimizedLife AI - AI Productivity, Wealth & Learning Optimization",
+  title: "Kernoly Blog - AI Productivity, Wealth & Learning Optimization",
   description: "Discover actionable strategies, guides, and insights to leverage artificial intelligence to optimize your life, work, and finances.",
   keywords: ["AI Productivity", "Money Making with AI", "Learning Optimization", "Life Hacks", "Workflow Automation"],
-  authors: [{ name: "OptimizedLife AI Editor" }],
+  authors: [{ name: "Kernoly Blog Editor" }],
   openGraph: {
-    title: "OptimizedLife AI - AI Productivity, Wealth & Learning Optimization",
+    title: "Kernoly Blog - AI Productivity, Wealth & Learning Optimization",
     description: "Discover actionable strategies, guides, and insights to leverage artificial intelligence to optimize your life, work, and finances.",
     type: "website",
     locale: "en_US",
   },
   twitter: {
     card: "summary_large_image",
-    title: "OptimizedLife AI - AI Productivity, Wealth & Learning Optimization",
+    title: "Kernoly Blog - AI Productivity, Wealth & Learning Optimization",
     description: "Discover actionable strategies, guides, and insights to leverage artificial intelligence to optimize your life, work, and finances.",
   }
 };
@@ -40,14 +40,14 @@ async function getCategories() {
       .from("categories")
       .select("*")
       .order("name");
-      
+
     if (data && data.length > 0) {
       return data;
     }
   } catch (err) {
     console.warn("Could not load categories from DB, using defaults:", err);
   }
-  
+
   // Default fallback categories
   return [
     { id: "1", name: "AI Productivity", slug: "ai-productivity", color: "emerald", icon: "Cpu" },

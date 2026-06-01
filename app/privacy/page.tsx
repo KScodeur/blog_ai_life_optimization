@@ -3,8 +3,8 @@ import { ArrowLeft, ShieldCheck } from "lucide-react";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy | OptimizedLife AI",
-  description: "Read our privacy policy to understand how we collect, use, and protect your personal information at OptimizedLife AI.",
+  title: "Privacy Policy | Kernoly Blog",
+  description: "Read our privacy policy to understand how we collect, use, and protect your personal information at Kernoly Blog.",
 };
 
 export default function PrivacyPolicy() {

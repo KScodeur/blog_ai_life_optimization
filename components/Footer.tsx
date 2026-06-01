@@ -9,7 +9,7 @@ export default function Footer() {
         <div className="md:col-span-2 space-y-4">
           <div className="flex items-center gap-2 font-bold text-lg bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-500 bg-clip-text text-transparent">
             <Cpu className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
-            <span>OptimizedLife AI</span>
+            <span>Kernoly</span>
           </div>
           <p className="text-sm text-zinc-500 dark:text-zinc-400 max-w-sm">
             Unlock ultimate efficiency. Learn how to combine modern psychology, money-making strategies, and artificial intelligence to design your perfect life.
@@ -56,11 +56,7 @@ export default function Footer() {
                 Contact
               </Link>
             </li>
-            <li>
-              <Link href="/admin/login" className="text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white transition-colors">
-                Editor Login
-              </Link>
-            </li>
+          
             <li>
               <Link href="/sitemap.xml" className="text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white transition-colors">
                 Sitemap
@@ -79,10 +75,10 @@ export default function Footer() {
           </ul>
         </div>
       </div>
-      
+
       <div className="max-w-7xl mx-auto border-t border-zinc-200 dark:border-zinc-800 mt-8 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
         <p className="text-xs text-zinc-400 dark:text-zinc-500">
-          © {new Date().getFullYear()} OptimizedLife AI. All rights reserved.
+          © {new Date().getFullYear()} Kernoly Blog. All rights reserved.
         </p>
         {/* <p className="text-xs text-zinc-400 dark:text-zinc-500">
           Built with Next.js 16 & Supabase.

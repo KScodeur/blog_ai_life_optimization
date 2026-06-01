@@ -1,6 +1,6 @@
 # 📘 Guide d'Utilisation - Platforme de Blog IA & Optimisation de Vie
 
-Bienvenue sur la plateforme **OptimizedLife AI** ! Ce guide complet vous explique en détail comment utiliser, configurer et administrer l'ensemble de votre application (portail public, espace d'administration, générateur d'articles par IA et suivi analytique).
+Bienvenue sur la plateforme **Kernoly Blog** ! Ce guide complet vous explique en détail comment utiliser, configurer et administrer l'ensemble de votre application (portail public, espace d'administration, générateur d'articles par IA et suivi analytique).
 
 ---
 

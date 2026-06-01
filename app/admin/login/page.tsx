@@ -34,7 +34,7 @@ export default function LoginPage() {
             <Cpu className="w-8 h-8" />
           </div>
           <h1 className="text-3xl font-extrabold tracking-tight text-zinc-900 dark:text-zinc-50">
-            OptimizedLife AI
+            Kernoly Blog
           </h1>
           <p className="text-sm text-zinc-500 dark:text-zinc-400">
             Access the AI Generation & Analytics Dashboard

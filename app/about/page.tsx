@@ -3,8 +3,8 @@ import { ArrowLeft, Sparkles, Cpu, Coins, GraduationCap } from "lucide-react";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "About Us | OptimizedLife AI",
-  description: "Learn about the mission, values, and core pillars of OptimizedLife AI.",
+  title: "About Us | Kernoly Blog",
+  description: "Learn about the mission, values, and core pillars of Kernoly Blog.",
 };
 
 export default function AboutPage() {
@@ -31,7 +31,7 @@ export default function AboutPage() {
           </h1>
 
           <p className="max-w-2xl mx-auto text-base sm:text-lg text-zinc-500 dark:text-zinc-400 leading-relaxed font-normal">
-            OptimizedLife AI is an active laboratory dedicated to exploring the intersection of productivity frameworks, accelerated learning methodologies, and AI workflows.
+            Kernoly Blog is an active laboratory dedicated to exploring the intersection of productivity frameworks, accelerated learning methodologies, and AI workflows.
           </p>
         </div>
       </section>

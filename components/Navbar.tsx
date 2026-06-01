@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { Cpu, Coins, GraduationCap, Menu, X, BookOpen, ChevronDown } from "lucide-react";
+import { Cpu, Coins, GraduationCap, Menu, X, BookOpen } from "lucide-react";
 
 interface Category {
   id: string;
@@ -20,7 +20,6 @@ interface NavbarProps {
 export default function Navbar({ categories }: NavbarProps) {
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
-  const [isDropdownOpen, setIsDropdownOpen] = useState(false);
 
   if (pathname?.startsWith("/admin")) {
     return null;
@@ -47,61 +46,40 @@ export default function Navbar({ categories }: NavbarProps) {
           <div className="flex-shrink-0">
             <Link href="/" className="flex items-center gap-2 font-bold text-xl tracking-tight bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-500 bg-clip-text text-transparent">
               <Cpu className="w-6 h-6 text-indigo-600 dark:text-indigo-400 animate-pulse" />
-              <span>OptimizedLife AI</span>
+              <span>Kernoly</span>
             </Link>
           </div>
 
           {/* Desktop Nav */}
           <nav className="hidden md:flex items-center gap-6">
-            <Link 
-              href="/" 
+            <Link
+              href="/"
               className={`text-sm font-medium transition-colors ${pathname === "/" ? "text-indigo-600 dark:text-indigo-400" : "text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"}`}
             >
               Home
             </Link>
 
-            {/* Categories Dropdown */}
-            <div 
-              className="relative"
-              onMouseEnter={() => setIsDropdownOpen(true)}
-              onMouseLeave={() => setIsDropdownOpen(false)}
-            >
-              <button
-                onClick={() => setIsDropdownOpen(!isDropdownOpen)}
-                className="flex items-center gap-1 text-sm font-medium text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100 transition-colors focus:outline-none cursor-pointer py-2"
+            {/* Categories - Direct Links */}
+            {categories.map((category) => (
+              <Link
+                key={category.id}
+                href={`/categories/${category.slug}`}
+                className="flex items-center gap-1.5 text-sm font-medium text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100 transition-colors"
               >
-                <span>Categories</span>
-                <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${isDropdownOpen ? "rotate-180" : ""}`} />
-              </button>
+                {getCategoryIcon(category.icon)}
+                <span>{category.name}</span>
+              </Link>
+            ))}
 
-              {isDropdownOpen && (
-                <div className="absolute left-0 mt-1 w-56 rounded-xl border border-zinc-200/50 dark:border-zinc-800/50 bg-white/95 dark:bg-zinc-950/95 backdrop-blur-md shadow-lg p-2 space-y-1 z-50 animate-slide-down">
-                  {categories.map((category) => (
-                    <Link
-                      key={category.id}
-                      href={`/categories/${category.slug}`}
-                      onClick={() => setIsDropdownOpen(false)}
-                      className="flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm text-zinc-600 hover:text-zinc-900 hover:bg-zinc-100/50 dark:text-zinc-400 dark:hover:text-zinc-100 dark:hover:bg-zinc-800/50 transition-all cursor-pointer"
-                    >
-                      <span className="p-1 rounded-md bg-zinc-100 dark:bg-zinc-800 text-zinc-650 dark:text-zinc-300">
-                        {getCategoryIcon(category.icon)}
-                      </span>
-                      <span>{category.name}</span>
-                    </Link>
-                  ))}
-                </div>
-              )}
-            </div>
-
-            <Link 
-              href="/about" 
+            <Link
+              href="/about"
               className={`text-sm font-medium transition-colors ${pathname === "/about" ? "text-indigo-600 dark:text-indigo-400" : "text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"}`}
             >
               About
             </Link>
 
-            <Link 
-              href="/contact" 
+            <Link
+              href="/contact"
               className={`text-sm font-medium transition-colors ${pathname === "/contact" ? "text-indigo-600 dark:text-indigo-400" : "text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"}`}
             >
               Contact
