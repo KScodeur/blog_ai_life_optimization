@@ -13,7 +13,7 @@ import {
   Loader2, 
   AlertCircle,
   HelpCircle,
-  Check
+  Check, MessageCircle, Settings, Star
 } from "lucide-react";
 
 interface Category {
@@ -26,7 +26,7 @@ interface Category {
 }
 
 const COLORS = ["emerald", "amber", "indigo", "violet", "rose", "blue"];
-const ICONS = ["Cpu", "Coins", "GraduationCap", "BookOpen", "HelpCircle"];
+const ICONS = ["BookOpen", "HelpCircle", "MessageCircle", "Settings", "Star"];
 
 export default function CategoriesPage() {
   const [categories, setCategories] = useState<Category[]>([]);
@@ -101,20 +101,20 @@ export default function CategoriesPage() {
     }
   };
 
-  const getCategoryIcon = (iconName: string) => {
-    switch (iconName) {
-      case "Cpu":
-        return <Cpu className="w-5 h-5" />;
-      case "Coins":
-        return <Coins className="w-5 h-5" />;
-      case "GraduationCap":
-        return <GraduationCap className="w-5 h-5" />;
-      case "HelpCircle":
-        return <HelpCircle className="w-5 h-5" />;
-      default:
-        return <BookOpen className="w-5 h-5" />;
-    }
-  };
+const iconMap: Record<string, React.ReactNode> = {
+  Cpu: <Cpu className="w-5 h-5" />,
+  Coins: <Coins className="w-5 h-5" />,
+  GraduationCap: <GraduationCap className="w-5 h-5" />,
+  HelpCircle: <HelpCircle className="w-5 h-5" />,
+  BookOpen: <BookOpen className="w-5 h-5" />,
+  MessageCircle: <MessageCircle className="w-5 h-5" />,
+  Settings: <Settings className="w-5 h-5" />,
+  Star: <Star className="w-5 h-5" />,
+};
+
+const getCategoryIcon = (iconName: string) => {
+  return iconMap[iconName] ?? <BookOpen className="w-5 h-5" />;
+};
 
   const getCategoryColor = (colorName: string) => {
     switch (colorName) {

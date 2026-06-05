@@ -2,6 +2,9 @@ import Link from "next/link";
 import { Cpu, Search, Sparkles, BookOpen, ArrowRight } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import ArticleCard from "@/components/ArticleCard";
+// Texte français en dur — i18n temporairement ignoré
+
+const heroTitle = "Guides pratiques pour optimiser votre vie. Techniques, routines et workflows IA.";
 
 // Fallback mock posts if DB is empty
 const MOCK_POSTS = [
@@ -51,9 +54,9 @@ const MOCK_POSTS = [
   },
   {
     id: "mock-3",
-    title: "Ultralearning with LLMs: How I Mastered Advanced Economics in 30 Days",
-    slug: "ultralearning-with-llms-30-days",
-    meta_description: "An optimization protocol using prompt engineering and active recall simulators to absorb college-level textbooks in record time.",
+    title: "Ultralearning avec les LLM : maîtriser l'économie avancée en 30 jours",
+    slug: "ultralearning-llm-economie-30-jours",
+    meta_description: "Un protocole d'optimisation utilisant l'ingénierie de prompt et le rappel actif pour assimiler des contenus complexes plus rapidement.",
     content: "Content",
     status: "published" as const,
     scheduled_at: null,
@@ -62,12 +65,10 @@ const MOCK_POSTS = [
     featured_image: "https://images.unsplash.com/photo-1506784983877-45594efa4cbe?q=80&w=800&auto=format&fit=crop",
     views_count: 289,
     read_time_minutes: 10,
-    seo_keywords: ["learning optimization", "prompt engineering"],
+    seo_keywords: ["apprentissage optimisé", "prompt engineering"],
     faq: [],
     category: {
-      name: "Learning Optimization",
-      slug: "learning-optimization",
-      color: "indigo",
+      name: "Apprentissage optimisé",
       icon: "GraduationCap"
     }
   }
@@ -118,9 +119,9 @@ export default async function Home(props: HomeProps) {
   }
   if (categories.length === 0) {
     categories = [
-      { id: "1", name: "AI Productivity", slug: "ai-productivity", color: "emerald", icon: "Cpu" },
-      { id: "2", name: "Money-Making", slug: "money-making", color: "amber", icon: "Coins" },
-      { id: "3", name: "Learning Optimization", slug: "learning-optimization", color: "indigo", icon: "GraduationCap" }
+      { id: "1", name: "Productivité IA", slug: "ai-productivity", color: "emerald", icon: "Cpu" },
+      { id: "2", name: "Générer des revenus", slug: "money-making", color: "amber", icon: "Coins" },
+      { id: "3", name: "Apprentissage optimisé", slug: "learning-optimization", color: "indigo", icon: "GraduationCap" }
     ];
   }
 
@@ -153,15 +154,21 @@ export default async function Home(props: HomeProps) {
         <div className="max-w-4xl mx-auto text-center space-y-8 animate-slide-up">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 dark:bg-indigo-950/30 dark:text-indigo-400 border border-indigo-200/40 dark:border-indigo-900/30">
             <Sparkles className="w-3.5 h-3.5" />
-            <span>AI-Powered Life Engineering</span>
+            <span>Nouveautés</span>
           </div>
 
           <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight leading-none bg-gradient-to-r from-zinc-900 via-zinc-800 to-zinc-650 dark:from-zinc-50 dark:via-zinc-150 dark:to-zinc-300 bg-clip-text text-transparent">
-            Maximize Output.<br className="hidden sm:inline" /> Optimize Learning. Build Wealth.
+            {heroTitle.split(". ").map((part, index) => (
+              <span key={index}>
+                {part}
+                {index < heroTitle.split(". ").length - 1 ? "." : ""}
+                {index === 0 ? <br className="hidden sm:inline" /> : null}
+              </span>
+            ))}
           </h1>
 
           <p className="max-w-2xl mx-auto text-lg sm:text-xl text-zinc-500 dark:text-zinc-400 font-normal leading-relaxed">
-            Actionable strategies and system blueprints utilizing Artificial Intelligence to rebuild your daily productivity, learning capacity, and cash flows.
+            Des guides, méthodes et workflows pour automatiser, apprendre et gagner du temps.
           </p>
 
           {/* Search bar */}
@@ -173,7 +180,7 @@ export default async function Home(props: HomeProps) {
               type="text"
               name="q"
               defaultValue={searchQuery}
-              placeholder="Search optimized strategies (e.g.Zapier, recall)..."
+              placeholder={"Rechercher des guides, sujets ou mots-clés..."}
               className="w-full pl-12 pr-28 py-3.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-card text-foreground placeholder-zinc-400 dark:placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent shadow-lg text-sm"
             />
             {activeCategory && <input type="hidden" name="cat" value={activeCategory} />}
@@ -181,7 +188,7 @@ export default async function Home(props: HomeProps) {
               type="submit"
               className="absolute right-2 px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg text-xs font-semibold transition-all shadow shadow-indigo-600/35 hover:scale-[1.02]"
             >
-              Search
+              Rechercher
             </button>
           </form>
 
@@ -190,19 +197,19 @@ export default async function Home(props: HomeProps) {
             <Link
               href="/"
               className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors ${!activeCategory
-                  ? "bg-indigo-650 text-white border-transparent"
-                  : "bg-card text-zinc-600 border-zinc-200 hover:border-zinc-300 dark:text-zinc-400 dark:border-zinc-800 dark:hover:border-zinc-700"
+                ? "bg-indigo-650 text-white border-transparent"
+                : "bg-card text-zinc-600 border-zinc-200 hover:border-zinc-300 dark:text-zinc-400 dark:border-zinc-800 dark:hover:border-zinc-700"
                 }`}
             >
-              All Topics
+              Toutes les catégories
             </Link>
             {categories.map((cat) => (
               <Link
                 key={cat.id}
                 href={`/?cat=${cat.slug}${searchQuery ? `&q=${searchQuery}` : ""}`}
                 className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-all ${activeCategory === cat.slug
-                    ? "bg-indigo-600 text-white border-transparent shadow"
-                    : "bg-card text-zinc-600 border-zinc-200 hover:border-zinc-300 dark:text-zinc-400 dark:border-zinc-800 dark:hover:border-zinc-700"
+                  ? "bg-indigo-600 text-white border-transparent shadow"
+                  : "bg-card text-zinc-600 border-zinc-200 hover:border-zinc-300 dark:text-zinc-400 dark:border-zinc-800 dark:hover:border-zinc-700"
                   }`}
               >
                 {cat.name}
@@ -219,10 +226,10 @@ export default async function Home(props: HomeProps) {
           <div className="p-4 rounded-xl border border-dashed border-amber-250 bg-amber-50/50 text-amber-800 dark:bg-amber-950/20 dark:border-amber-900/40 dark:text-amber-300 flex items-center justify-between gap-4 text-sm animate-pulse">
             <div className="flex items-center gap-2">
               <Sparkles className="w-4 h-4 flex-shrink-0" />
-              <span><strong>Notice:</strong> Database schema is empty. Displaying demo posts. Sign in to the Admin Portal to run the schema and generate real AI content.</span>
+              <span><strong>Remarque : la base de données est vide</strong> Le site utilise un contenu de démonstration. Configurez Supabase pour voir le contenu réel.</span>
             </div>
             <Link href="/admin/dashboard" className="flex items-center gap-1 font-bold underline hover:no-underline">
-              <span>Setup Dashboard</span>
+              <span>Aller au tableau de bord</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
@@ -231,12 +238,12 @@ export default async function Home(props: HomeProps) {
         {filteredPosts.length === 0 ? (
           <div className="py-20 text-center space-y-4">
             <BookOpen className="w-12 h-12 text-zinc-300 dark:text-zinc-650 mx-auto stroke-[1.5]" />
-            <h3 className="text-xl font-semibold">No strategies found</h3>
+            <h3 className="text-xl font-semibold">Aucun résultat</h3>
             <p className="text-zinc-500 max-w-sm mx-auto text-sm">
-              We couldn't find any articles matching your filters. Try clearing your search parameters or select a different category.
+              Aucun guide trouvé pour ces critères.
             </p>
             <Link href="/" className="inline-flex text-sm text-indigo-600 hover:underline">
-              Clear all filters
+              Retour à l’accueil
             </Link>
           </div>
         ) : (
@@ -245,7 +252,7 @@ export default async function Home(props: HomeProps) {
             {featuredPost && (
               <div className="space-y-6">
                 <h2 className="text-lg font-semibold text-zinc-400 tracking-wider uppercase">
-                  Featured Strategy
+                  En vedette
                 </h2>
                 <div className="grid grid-cols-1 lg:grid-cols-5 gap-8 bg-card border border-zinc-200/50 dark:border-zinc-800/60 rounded-3xl p-6 lg:p-8 hover:shadow-xl transition-all">
                   {/* Large Image */}
@@ -282,11 +289,11 @@ export default async function Home(props: HomeProps) {
                     </p>
 
                     <div className="flex items-center gap-6 pt-4 text-xs text-zinc-400 dark:text-zinc-500">
-                      <span>{new Date(featuredPost.published_at || featuredPost.scheduled_at || "").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}</span>
+                      <span>{new Date(featuredPost.published_at || featuredPost.scheduled_at || "").toLocaleDateString("fr-FR", { month: "short", day: "numeric", year: "numeric" })}</span>
                       <span>•</span>
-                      <span>{featuredPost.read_time_minutes} min read</span>
+                      <span>{featuredPost.read_time_minutes} min de lecture</span>
                       <span>•</span>
-                      <span>{featuredPost.views_count} views</span>
+                      <span>{featuredPost.views_count} vues</span>
                     </div>
 
                     <div className="pt-4">
@@ -294,7 +301,7 @@ export default async function Home(props: HomeProps) {
                         href={`/blog/${featuredPost.slug}`}
                         className="inline-flex items-center gap-1 text-sm font-semibold text-indigo-650 hover:text-indigo-500 dark:text-indigo-400 dark:hover:text-indigo-300 group"
                       >
-                        <span>Read full blueprint</span>
+                        <span>Lire l'article</span>
                         <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
                       </Link>
                     </div>
@@ -307,7 +314,7 @@ export default async function Home(props: HomeProps) {
             {remainingPosts.length > 0 && (
               <div className="space-y-6">
                 <h2 className="text-lg font-semibold text-zinc-400 tracking-wider uppercase">
-                  Latest Blueprints
+                  Derniers guides
                 </h2>
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                   {remainingPosts.map((post) => (

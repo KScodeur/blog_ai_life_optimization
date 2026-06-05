@@ -3,8 +3,8 @@ import { ArrowLeft, ShieldCheck } from "lucide-react";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy | Kernoly Blog",
-  description: "Read our privacy policy to understand how we collect, use, and protect your personal information at Kernoly Blog.",
+  title: "Politique de confidentialité | Kernoly Blog",
+  description: "Lisez notre politique de confidentialité pour comprendre comment nous collectons, utilisons et protégeons vos informations personnelles.",
 };
 
 export default function PrivacyPolicy() {
@@ -17,79 +17,74 @@ export default function PrivacyPolicy() {
           className="inline-flex items-center gap-1.5 text-sm text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white transition-colors w-fit"
         >
           <ArrowLeft className="w-4 h-4" />
-          <span>Back to blueprints</span>
+          <span>Retour aux plans</span>
         </Link>
 
-        {/* Header Section */}
-        <div className="space-y-4 border-b border-zinc-200/50 dark:border-zinc-800/40 pb-8">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 dark:bg-emerald-950/30 dark:text-emerald-400 border border-emerald-200/40 dark:border-emerald-900/30">
-            <ShieldCheck className="w-3.5 h-3.5" />
-            <span>Data Protection</span>
-          </div>
+        <div className="space-y-3">
           <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight text-zinc-900 dark:text-zinc-50">
-            Privacy Policy
+            Politique de confidentialité
           </h1>
           <p className="text-xs text-zinc-400 dark:text-zinc-500">
-            Last Updated: June 1, 2026
+            Dernière mise à jour : 1er juin 2026
           </p>
         </div>
+      </div>
 
-        {/* Content Body */}
-        <div className="prose prose-zinc dark:prose-invert max-w-none space-y-8 text-zinc-600 dark:text-zinc-300 leading-relaxed">
-          <section className="space-y-3">
-            <h2 className="text-xl sm:text-2xl font-bold text-zinc-900 dark:text-zinc-50">
-              1. Information We Collect
-            </h2>
-            <p>
-              We collect information to optimize your experience on our platform. The types of information we collect include:
-            </p>
-            <ul className="list-disc pl-5 space-y-1">
-              <li><strong>Anonymous Analytical Data</strong>: We record post views, active reading session durations, referrer sites, and anonymized browser user-agents. This data is collected fully anonymously to improve reading times and content optimization.</li>
-              <li><strong>Account Credentials</strong>: E-mails and names for editors and admins accessing the administrative dashboard.</li>
-            </ul>
-          </section>
+      {/* Content Body */}
+      <div className="prose prose-zinc dark:prose-invert max-w-none space-y-8 text-zinc-600 dark:text-zinc-300 leading-relaxed">
+        <section className="space-y-3">
+          <h2 className="text-xl sm:text-2xl font-bold text-zinc-900 dark:text-zinc-50">
+            1. Informations collectées
+          </h2>
+          <p>
+            Nous collectons des informations afin d'optimiser votre expérience sur notre plateforme. Les types d'informations collectées incluent :
+          </p>
+          <ul className="list-disc pl-5 space-y-1">
+            <li><strong>Données analytiques anonymes</strong> : nous enregistrons les vues d'articles, la durée de lecture active, les sites référents et des user-agents anonymisés. Ces données sont collectées de façon anonyme pour améliorer les temps de lecture et l'optimisation du contenu.</li>
+            <li><strong>Identifiants de compte</strong> : e-mails et noms des éditeurs et administrateurs ayant accès au tableau de bord.</li>
+          </ul>
+        </section>
 
-          <section className="space-y-3">
-            <h2 className="text-xl sm:text-2xl font-bold text-zinc-900 dark:text-zinc-50">
-              2. How We Use Your Information
-            </h2>
-            <p>
-              Your data is never sold, traded, or used for targeted ads. We use the collected data solely to:
-            </p>
-            <ul className="list-disc pl-5 space-y-1">
-              <li>Analyze which articles provide the highest value and optimization.</li>
-              <li>Optimize our server rendering speeds and sitemaps.</li>
-              <li>Authenticate and audit admin dashboard actions.</li>
-            </ul>
-          </section>
+        <section className="space-y-3">
+          <h2 className="text-xl sm:text-2xl font-bold text-zinc-900 dark:text-zinc-50">
+            2. Utilisation de vos données
+          </h2>
+          <p>
+            Vos données ne sont ni vendues ni partagées à des fins publicitaires ciblées. Nous utilisons les données collectées uniquement pour :
+          </p>
+          <ul className="list-disc pl-5 space-y-1">
+            <li>Analyser quels articles offrent le plus de valeur et d'impact.</li>
+            <li>Optimiser les performances serveur et les sitemaps.</li>
+            <li>Authentifier et auditer les actions sur le tableau de bord administrateur.</li>
+          </ul>
+        </section>
 
-          <section className="space-y-3">
-            <h2 className="text-xl sm:text-2xl font-bold text-zinc-900 dark:text-zinc-50">
-              3. Data Storage & Security
-            </h2>
-            <p>
-              All data is securely handled and processed inside **Supabase** databases with enabled Row Level Security (RLS) policies. Only authenticated administrators have authorized access to internal post management logs and global analytical summaries.
-            </p>
-          </section>
+        <section className="space-y-3">
+          <h2 className="text-xl sm:text-2xl font-bold text-zinc-900 dark:text-zinc-50">
+            3. Stockage et sécurité
+          </h2>
+          <p>
+            Toutes les données sont traitées et stockées en toute sécurité dans des bases de données Supabase avec des politiques de sécurité au niveau des lignes activées. Seuls les administrateurs authentifiés ont accès aux journaux internes et aux résumés analytiques.
+          </p>
+        </section>
 
-          <section className="space-y-3">
-            <h2 className="text-xl sm:text-2xl font-bold text-zinc-900 dark:text-zinc-50">
-              4. Cookies
-            </h2>
-            <p>
-              We use necessary operational cookies to handle administrative authentication sessions. No advertising cookies are tracked.
-            </p>
-          </section>
+        <section className="space-y-3">
+          <h2 className="text-xl sm:text-2xl font-bold text-zinc-900 dark:text-zinc-50">
+            4. Cookies
+          </h2>
+          <p>
+            Nous utilisons des cookies opérationnels nécessaires pour gérer les sessions d'authentification administrative. Aucun cookie publicitaire n'est suivi.
+          </p>
+        </section>
 
-          <section className="space-y-3">
-            <h2 className="text-xl sm:text-2xl font-bold text-zinc-900 dark:text-zinc-50">
-              5. Contact Us
-            </h2>
-            <p>
-              If you have any questions or feedback regarding your privacy or data storage, please feel free to reach out to the platform editor team.
-            </p>
-          </section>
-        </div>
+        <section className="space-y-3">
+          <h2 className="text-xl sm:text-2xl font-bold text-zinc-900 dark:text-zinc-50">
+            5. Contact
+          </h2>
+          <p>
+            Pour toute question relative à la confidentialité ou au stockage des données, contactez l'équipe éditoriale.
+          </p>
+        </section>
       </div>
     </div>
   );

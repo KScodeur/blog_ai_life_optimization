@@ -1,7 +1,12 @@
+"use client";
+
 import Link from "next/link";
+// Texte français en dur; `next-intl` ignoré ici
 import { Cpu } from "lucide-react";
 
 export default function Footer() {
+  // Traductions désactivées — textes en dur ci-dessous
+
   return (
     <footer className="w-full bg-zinc-550 border-t border-zinc-200 dark:bg-zinc-950 dark:border-zinc-800 py-12 px-4 sm:px-6 lg:px-8 mt-auto">
       <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8">
@@ -12,29 +17,29 @@ export default function Footer() {
             <span>Kernoly</span>
           </div>
           <p className="text-sm text-zinc-500 dark:text-zinc-400 max-w-sm">
-            Unlock ultimate efficiency. Learn how to combine modern psychology, money-making strategies, and artificial intelligence to design your perfect life.
+            Kernoly est un blog dédié à l'optimisation de la vie, aux routines pratiques et aux workflows assistés par IA.
           </p>
         </div>
 
         {/* Categories Column */}
         <div>
           <h4 className="text-xs font-semibold text-zinc-900 dark:text-zinc-100 uppercase tracking-wider mb-4">
-            Categories
+            Catégories
           </h4>
           <ul className="space-y-2 text-sm">
             <li>
               <Link href="/categories/ai-productivity" className="text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white transition-colors">
-                AI Productivity
+                Productivité IA
               </Link>
             </li>
             <li>
               <Link href="/categories/money-making" className="text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white transition-colors">
-                Money-Making
+                Générer des revenus
               </Link>
             </li>
             <li>
               <Link href="/categories/learning-optimization" className="text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white transition-colors">
-                Learning Optimization
+                Apprentissage optimisé
               </Link>
             </li>
           </ul>
@@ -43,12 +48,12 @@ export default function Footer() {
         {/* Legal Column */}
         <div>
           <h4 className="text-xs font-semibold text-zinc-900 dark:text-zinc-100 uppercase tracking-wider mb-4">
-            Platform
+            Plateforme
           </h4>
           <ul className="space-y-2 text-sm">
             <li>
               <Link href="/about" className="text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white transition-colors">
-                About Us
+                À propos
               </Link>
             </li>
             <li>
@@ -56,7 +61,7 @@ export default function Footer() {
                 Contact
               </Link>
             </li>
-          
+
             <li>
               <Link href="/sitemap.xml" className="text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white transition-colors">
                 Sitemap
@@ -64,12 +69,12 @@ export default function Footer() {
             </li>
             <li>
               <Link href="/terms" className="text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white transition-colors">
-                Terms of Service
+                Conditions d'utilisation
               </Link>
             </li>
             <li>
               <Link href="/privacy" className="text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white transition-colors">
-                Privacy Policy
+                Politique de confidentialité
               </Link>
             </li>
           </ul>
@@ -78,7 +83,7 @@ export default function Footer() {
 
       <div className="max-w-7xl mx-auto border-t border-zinc-200 dark:border-zinc-800 mt-8 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
         <p className="text-xs text-zinc-400 dark:text-zinc-500">
-          © {new Date().getFullYear()} Kernoly Blog. All rights reserved.
+          © {new Date().getFullYear()} Kernoly. Tous droits réservés.
         </p>
         {/* <p className="text-xs text-zinc-400 dark:text-zinc-500">
           Built with Next.js 16 & Supabase.

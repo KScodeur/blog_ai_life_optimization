@@ -1,22 +1,10 @@
-"use client";
+﻿"use client";
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
 import { deletePost } from "./actions";
-import { 
-  FileText, 
-  Plus, 
-  Search, 
-  Edit2, 
-  Trash2, 
-  Calendar, 
-  Eye, 
-  Clock, 
-  Loader2, 
-  AlertCircle,
-  ExternalLink 
-} from "lucide-react";
+import { FileText, Plus, Search, Edit2, Trash2, Loader2 } from "lucide-react";
 import { formatDate } from "@/lib/utils";
 
 interface Category {
@@ -50,16 +38,14 @@ export default function PostsPage() {
 
   const loadData = async () => {
     try {
-      // Load categories
       const { data: catData } = await supabase.from("categories").select("id, name, slug");
       setCategories(catData || []);
 
-      // Load posts
       const { data: postsData } = await supabase
         .from("posts")
         .select("*, category:categories(id, name, slug)")
         .order("created_at", { ascending: false });
-      
+
       setPosts(postsData || []);
     } catch (err) {
       console.warn("Failed to load posts data:", err);
@@ -75,8 +61,9 @@ export default function PostsPage() {
         window.location.href = "/admin/login";
         return;
       }
-      loadData();
+      await loadData();
     };
+
     checkAuth();
   }, []);
 
@@ -97,37 +84,6 @@ export default function PostsPage() {
     }
   };
 
-  const getStatusBadge = (post: Post) => {
-    switch (post.status) {
-      case "published":
-        return (
-          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 dark:bg-emerald-950/30 dark:text-emerald-400 border border-emerald-250/20">
-            Published
-          </span>
-        );
-      case "scheduled":
-        return (
-          <span className="inline-flex flex-col items-start gap-1">
-            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 dark:bg-indigo-950/30 dark:text-indigo-400 border border-indigo-250/20">
-              Scheduled
-            </span>
-            {post.scheduled_at && (
-              <span className="text-[10px] text-zinc-450 dark:text-zinc-500 font-medium">
-                {new Date(post.scheduled_at).toLocaleDateString()} at {new Date(post.scheduled_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
-              </span>
-            )}
-          </span>
-        );
-      default:
-        return (
-          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-zinc-100 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-400 border border-zinc-200/50 dark:border-zinc-700/50">
-            Draft
-          </span>
-        );
-    }
-  };
-
-  // Filter posts
   const filteredPosts = posts.filter((post) => {
     const matchesSearch = post.title.toLowerCase().includes(searchTerm.toLowerCase());
     const matchesStatus = statusFilter === "all" || post.status === statusFilter;
@@ -137,156 +93,118 @@ export default function PostsPage() {
 
   return (
     <div className="space-y-8">
-      {/* Header */}
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
         <div>
           <h1 className="text-3xl font-extrabold tracking-tight text-zinc-900 dark:text-zinc-50">
-            Manage Blueprints
+            Gérer les articles
           </h1>
           <p className="text-zinc-500 dark:text-zinc-400 text-sm">
-            Configure SEO settings, edit content structure, or publish AI life optimizations.
+            Configurez, éditez et publiez vos articles depuis le tableau de bord.
           </p>
         </div>
 
         <Link
           href="/admin/posts/new"
-          className="flex items-center gap-1.5 px-4 py-2.5 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl text-xs font-semibold shadow shadow-indigo-650/30 transition-all hover:scale-[1.01]"
+          className="inline-flex items-center gap-2 rounded-full bg-indigo-600 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-indigo-500/10 transition hover:bg-indigo-700"
         >
           <Plus className="w-4 h-4" />
-          <span>New Blueprint</span>
+          <span>Nouvel article</span>
         </Link>
       </div>
 
-      {/* Filters & search */}
-      <div className="flex flex-col md:flex-row gap-4 items-center justify-between bg-card border border-zinc-200/60 dark:border-zinc-800/60 p-4 rounded-2xl shadow-sm">
-        {/* Search */}
-        <div className="relative w-full md:max-w-xs flex items-center">
-          <Search className="absolute left-3 w-4 h-4 text-zinc-400" />
+      <div className="grid gap-4 md:grid-cols-[1fr_auto_auto]">
+        <div className="relative">
+          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400" />
           <input
             type="text"
-            placeholder="Search titles..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full pl-9 pr-4 py-2 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-background text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
+            placeholder="Rechercher un titre..."
+            className="w-full rounded-2xl border border-zinc-200 bg-background px-10 py-3 text-sm text-foreground outline-none transition focus:border-indigo-500"
           />
         </div>
 
-        {/* Filters */}
-        <div className="flex flex-wrap items-center gap-3 w-full md:w-auto">
-          {/* Status */}
-          <select
-            value={statusFilter}
-            onChange={(e) => setStatusFilter(e.target.value)}
-            className="px-3 py-2 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-background text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-primary"
-          >
-            <option value="all">All Statuses</option>
-            <option value="draft">Draft</option>
-            <option value="scheduled">Scheduled</option>
-            <option value="published">Published</option>
-          </select>
+        <select
+          value={statusFilter}
+          onChange={(e) => setStatusFilter(e.target.value)}
+          className="rounded-2xl border border-zinc-200 bg-background px-4 py-3 text-sm text-foreground outline-none transition focus:border-indigo-500"
+        >
+          <option value="all">Tous les statuts</option>
+          <option value="draft">Brouillon</option>
+          <option value="scheduled">Planifié</option>
+          <option value="published">Publié</option>
+        </select>
 
-          {/* Category */}
-          <select
-            value={categoryFilter}
-            onChange={(e) => setCategoryFilter(e.target.value)}
-            className="px-3 py-2 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-background text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-primary"
-          >
-            <option value="all">All Categories</option>
-            {categories.map((cat) => (
-              <option key={cat.id} value={cat.id}>
-                {cat.name}
-              </option>
-            ))}
-          </select>
-        </div>
+        <select
+          value={categoryFilter}
+          onChange={(e) => setCategoryFilter(e.target.value)}
+          className="rounded-2xl border border-zinc-200 bg-background px-4 py-3 text-sm text-foreground outline-none transition focus:border-indigo-500"
+        >
+          <option value="all">Toutes les catégories</option>
+          {categories.map((cat) => (
+            <option key={cat.id} value={cat.id}>
+              {cat.name}
+            </option>
+          ))}
+        </select>
       </div>
 
-      {/* Posts Table/List */}
       {loading ? (
-        <div className="py-20 flex flex-col items-center justify-center text-zinc-500 gap-2">
-          <Loader2 className="w-8 h-8 animate-spin" />
-          <span className="text-sm">Loading Blueprints...</span>
+        <div className="py-20 text-center text-zinc-500">
+          <Loader2 className="mx-auto mb-4 h-8 w-8 animate-spin" />
+          Chargement des articles...
         </div>
       ) : filteredPosts.length === 0 ? (
-        <div className="py-20 border border-dashed rounded-3xl text-center space-y-3 bg-card border-zinc-200 dark:border-zinc-800">
-          <FileText className="w-10 h-10 text-zinc-300 dark:text-zinc-650 mx-auto stroke-[1.5]" />
-          <h3 className="text-lg font-bold text-zinc-800 dark:text-zinc-200">No articles found</h3>
-          <p className="text-zinc-550 dark:text-zinc-500 max-w-xs mx-auto text-xs">
-            We couldn't find any articles matching your search query or active filter profiles.
+        <div className="rounded-3xl border border-dashed border-zinc-200 bg-card p-12 text-center text-zinc-500">
+          <FileText className="mx-auto mb-4 h-10 w-10" />
+          <h2 className="mb-2 text-xl font-bold text-zinc-900 dark:text-zinc-100">Aucun article trouvé</h2>
+          <p className="text-sm text-zinc-500 dark:text-zinc-400">
+            Aucun article ne correspond à votre recherche ou aux filtres sélectionnés.
           </p>
         </div>
       ) : (
-        <div className="bg-card border border-zinc-200/60 dark:border-zinc-800/60 rounded-3xl overflow-hidden shadow-sm">
-          <div className="divide-y divide-zinc-200/50 dark:divide-zinc-800/40">
-            {filteredPosts.map((post) => (
-              <div
-                key={post.id}
-                className="p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 hover:bg-zinc-50/50 dark:hover:bg-zinc-800/20 transition-colors"
-              >
-                {/* Title & info */}
-                <div className="space-y-1.5 max-w-xl">
-                  <div className="flex flex-wrap items-center gap-2">
-                    {getStatusBadge(post)}
-                    
-                    {post.category && (
-                      <span className="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold bg-indigo-50 text-indigo-700 dark:bg-indigo-950/20 dark:text-indigo-400 border border-indigo-100 dark:border-indigo-900/30 uppercase tracking-wider">
-                        {post.category.name}
-                      </span>
-                    )}
-                  </div>
-                  
-                  <h3 className="text-base font-bold text-zinc-800 dark:text-zinc-150 leading-snug">
-                    {post.title}
-                  </h3>
-                  
-                  <div className="flex items-center gap-4 text-xs text-zinc-400 dark:text-zinc-500">
-                    <span className="flex items-center gap-1">
-                      <Calendar className="w-3.5 h-3.5" />
-                      <span>Created {new Date(post.created_at).toLocaleDateString()}</span>
-                    </span>
-                    <span className="flex items-center gap-1">
-                      <Clock className="w-3.5 h-3.5" />
-                      <span>{post.read_time_minutes} min read</span>
-                    </span>
-                    <span className="flex items-center gap-1">
-                      <Eye className="w-3.5 h-3.5" />
-                      <span>{post.views_count} views</span>
-                    </span>
-                  </div>
-                </div>
-
-                {/* Actions */}
-                <div className="flex items-center gap-2 sm:self-center">
-                  {post.status === "published" && (
+        <div className="overflow-hidden rounded-3xl border border-zinc-200 bg-card shadow-sm">
+          <table className="w-full border-collapse text-left text-sm">
+            <thead className="bg-zinc-100 text-zinc-600 uppercase tracking-[0.12em]">
+              <tr>
+                <th className="px-6 py-4">Titre</th>
+                <th className="px-6 py-4">Catégorie</th>
+                <th className="px-6 py-4">Statut</th>
+                <th className="px-6 py-4">Créé le</th>
+                <th className="px-6 py-4">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              {filteredPosts.map((post) => (
+                <tr key={post.id} className="border-t border-zinc-200 last:border-b-0">
+                  <td className="px-6 py-4">
+                    <div className="font-semibold text-zinc-900 dark:text-zinc-100">{post.title}</div>
+                    <div className="text-xs text-zinc-500">{post.slug}</div>
+                  </td>
+                  <td className="px-6 py-4 text-zinc-600">{post.category?.name || "Aucune"}</td>
+                  <td className="px-6 py-4 text-zinc-600">{post.status}</td>
+                  <td className="px-6 py-4 text-zinc-600">{formatDate(post.created_at)}</td>
+                  <td className="px-6 py-4 space-x-2">
                     <Link
-                      href={`/blog/${post.slug}`}
-                      target="_blank"
-                      className="p-2 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-background hover:bg-zinc-50 dark:hover:bg-zinc-800/40 text-zinc-500 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-white transition-all cursor-pointer"
-                      title="View Article"
+                      href={`/admin/posts/${post.id}/edit`}
+                      className="inline-flex items-center gap-2 rounded-xl bg-zinc-100 px-3 py-2 text-xs font-semibold text-zinc-700 hover:bg-zinc-200"
                     >
-                      <ExternalLink className="w-4 h-4" />
+                      <Edit2 className="h-3.5 w-3.5" />
+                      Modifier
                     </Link>
-                  )}
-
-                  <Link
-                    href={`/admin/posts/${post.id}/edit`}
-                    className="p-2 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-background hover:bg-zinc-50 dark:hover:bg-zinc-800/40 text-zinc-500 hover:text-indigo-600 dark:text-zinc-400 dark:hover:text-indigo-400 transition-all"
-                    title="Edit Article"
-                  >
-                    <Edit2 className="w-4 h-4" />
-                  </Link>
-
-                  <button
-                    onClick={() => handleDelete(post.id)}
-                    className="p-2 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-background hover:bg-red-50 dark:hover:bg-red-950/20 text-zinc-500 hover:text-red-650 dark:text-zinc-400 dark:hover:text-red-400 transition-all cursor-pointer"
-                    title="Delete Article"
-                  >
-                    <Trash2 className="w-4 h-4" />
-                  </button>
-                </div>
-              </div>
-            ))}
-          </div>
+                    <button
+                      type="button"
+                      onClick={() => handleDelete(post.id)}
+                      className="inline-flex items-center gap-2 rounded-xl bg-red-50 px-3 py-2 text-xs font-semibold text-red-700 hover:bg-red-100"
+                    >
+                      <Trash2 className="h-3.5 w-3.5" />
+                      Supprimer
+                    </button>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
       )}
     </div>

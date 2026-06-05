@@ -214,7 +214,7 @@ export default function AnalyticsReportsPage() {
     return (
       <div className="py-20 flex flex-col items-center justify-center text-zinc-500 gap-2">
         <Loader2 className="w-8 h-8 animate-spin" />
-        <span className="text-sm">Generating Reports...</span>
+        <span className="text-sm">Génération des rapports...</span>
       </div>
     );
   }
@@ -226,17 +226,17 @@ export default function AnalyticsReportsPage() {
       {/* Header */}
       <div>
         <h1 className="text-3xl font-extrabold tracking-tight text-zinc-900 dark:text-zinc-50">
-          Analytics Reports
+          Rapports d'analyse
         </h1>
         <p className="text-zinc-500 dark:text-zinc-400 text-sm">
-          Granular search engine audit logs, click flows, and visitor reading durations.
+          Journaux d'audit détaillés, parcours de clics et durées de lecture des visiteurs.
         </p>
       </div>
 
       {/* Warning */}
       {!dbActive && (
         <div className="p-4 rounded-xl border border-dashed border-amber-250 bg-amber-50/50 text-amber-800 dark:bg-amber-950/20 dark:border-amber-900/40 dark:text-amber-300 flex items-center justify-between gap-4 text-sm">
-          <span>Showing demo reports. Connect Supabase & visit public articles to generate real traffic logs.</span>
+          <span>Rapports de démonstration affichés. Connectez Supabase et visitez des articles publics pour générer de vraies données de trafic.</span>
         </div>
       )}
 
@@ -247,7 +247,7 @@ export default function AnalyticsReportsPage() {
             <Eye className="w-6 h-6" />
           </div>
           <div>
-            <p className="text-xs font-bold text-zinc-400 dark:text-zinc-500 uppercase tracking-wider">Page Views</p>
+            <p className="text-xs font-bold text-zinc-400 dark:text-zinc-500 uppercase tracking-wider">Vues de page</p>
             <p className="text-2xl font-extrabold text-zinc-900 dark:text-zinc-50 mt-1">{totalViews.toLocaleString()}</p>
           </div>
         </div>
@@ -257,7 +257,7 @@ export default function AnalyticsReportsPage() {
             <Users className="w-6 h-6" />
           </div>
           <div>
-            <p className="text-xs font-bold text-zinc-400 dark:text-zinc-500 uppercase tracking-wider">Total Readers</p>
+            <p className="text-xs font-bold text-zinc-400 dark:text-zinc-500 uppercase tracking-wider">Lecteurs totaux</p>
             <p className="text-2xl font-extrabold text-zinc-900 dark:text-zinc-50 mt-1">{uniqueVisitors.toLocaleString()}</p>
           </div>
         </div>
@@ -267,7 +267,7 @@ export default function AnalyticsReportsPage() {
             <Clock className="w-6 h-6" />
           </div>
           <div>
-            <p className="text-xs font-bold text-zinc-400 dark:text-zinc-500 uppercase tracking-wider">Avg. Time</p>
+            <p className="text-xs font-bold text-zinc-400 dark:text-zinc-500 uppercase tracking-wider">Durée moyenne</p>
             <p className="text-2xl font-extrabold text-zinc-900 dark:text-zinc-50 mt-1">{avgReadTime} min</p>
           </div>
         </div>
@@ -277,7 +277,7 @@ export default function AnalyticsReportsPage() {
             <TrendingUp className="w-6 h-6" />
           </div>
           <div>
-            <p className="text-xs font-bold text-zinc-400 dark:text-zinc-500 uppercase tracking-wider">Bounce Rate</p>
+            <p className="text-xs font-bold text-zinc-400 dark:text-zinc-500 uppercase tracking-wider">Taux de rebond</p>
             <p className="text-2xl font-extrabold text-zinc-900 dark:text-zinc-50 mt-1">{bounceRate}</p>
           </div>
         </div>
@@ -289,7 +289,7 @@ export default function AnalyticsReportsPage() {
           <div className="flex items-center justify-between">
             <h2 className="text-lg font-bold text-zinc-900 dark:text-zinc-50 flex items-center gap-2">
               <BarChart3 className="w-5 h-5 text-indigo-600" />
-              <span>Daily Views History</span>
+              <span>Historique des vues quotidiennes</span>
             </h2>
           </div>
 
@@ -345,7 +345,7 @@ export default function AnalyticsReportsPage() {
         <div className="bg-card border border-zinc-200/60 dark:border-zinc-800/60 rounded-2xl p-6 shadow-sm space-y-6">
           <h2 className="text-lg font-bold text-zinc-900 dark:text-zinc-50 flex items-center gap-2">
             <Globe className="w-5 h-5 text-emerald-600" />
-            <span>Referrers & Sources</span>
+            <span>Référents et sources</span>
           </h2>
 
           <div className="space-y-4">
@@ -356,7 +356,7 @@ export default function AnalyticsReportsPage() {
                 <div key={idx} className="space-y-1">
                   <div className="flex items-center justify-between text-xs">
                     <span className="font-semibold text-zinc-700 dark:text-zinc-300">{ref.source}</span>
-                    <span className="font-bold text-zinc-900 dark:text-zinc-50">{ref.count} clicks</span>
+                    <span className="font-bold text-zinc-900 dark:text-zinc-50">{ref.count} clics</span>
                   </div>
                   {/* Bar */}
                   <div className="h-2 w-full bg-zinc-100 dark:bg-zinc-800 rounded-full overflow-hidden">

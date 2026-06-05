@@ -18,9 +18,9 @@ export default async function NewPostPage() {
     .order("name");
 
   const categoriesList = categories || [
-    { id: "1", name: "AI Productivity" },
-    { id: "2", name: "Money-Making" },
-    { id: "3", name: "Learning Optimization" },
+    { id: "1", name: "Productivité IA" },
+    { id: "2", name: "Génération de revenus" },
+    { id: "3", name: "Optimisation de l'apprentissage" },
   ];
 
   return <PostEditor categories={categoriesList} post={null} />;

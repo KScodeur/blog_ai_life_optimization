@@ -53,9 +53,9 @@ CREATE POLICY "Allow authenticated staff to write categories" ON public.categori
 -- Insert default categories if they don't exist
 INSERT INTO public.categories (name, slug, description, color, icon)
 VALUES 
-  ('AI Productivity', 'ai-productivity', 'Leverage artificial intelligence to optimize your daily workflow and tasks.', 'emerald', 'Cpu'),
-  ('Money-Making', 'money-making', 'Discover AI-driven business models, side hustles, and automation strategies.', 'amber', 'Coins'),
-  ('Learning Optimization', 'learning-optimization', 'Accelerate your learning curve and master new concepts using optimized techniques.', 'indigo', 'GraduationCap')
+  ('Productivité IA', 'ai-productivity', 'Utilisez l''intelligence artificielle pour optimiser votre flux de travail quotidien et vos tâches.', 'emerald', 'Cpu'),
+  ('Générer des revenus', 'money-making', 'Découvrez les modèles commerciaux alimentés par l''IA, les activités secondaires et les stratégies d''automatisation.', 'amber', 'Coins'),
+  ('Apprentissage optimisé', 'learning-optimization', 'Accélérez votre courbe d''apprentissage et maîtrisez de nouveaux concepts en utilisant des techniques optimisées.', 'indigo', 'GraduationCap')
 ON CONFLICT (slug) DO NOTHING;
 
 -- 3. Create posts table

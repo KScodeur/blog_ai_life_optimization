@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { ChevronRight, Cpu, Coins, GraduationCap, BookOpen } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import ArticleCard from "@/components/ArticleCard";
+// Texte français en dur — i18n temporairement ignoré
 
 interface CategoryPageProps {
   params: Promise<{ slug: string }>;
@@ -12,9 +13,9 @@ interface CategoryPageProps {
 const MOCK_POSTS = [
   {
     id: "mock-1",
-    title: "The Ultimate AI Workflow: How to Reclaim 15 Hours Every Single Week",
+    title: "Flux de travail IA ultime : récupérez 15 heures par semaine",
     slug: "ultimate-ai-workflow-save-hours",
-    meta_description: "Discover the step-by-step automation blueprint using ChatGPT and Zapier to automate email, meeting summaries, and report generation.",
+    meta_description: "Apprenez à automatiser les réunions, les comptes rendus et les résumés avec ChatGPT et Zapier.",
     content: "Content",
     status: "published" as const,
     scheduled_at: null,
@@ -23,10 +24,10 @@ const MOCK_POSTS = [
     featured_image: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=800&auto=format&fit=crop",
     views_count: 342,
     read_time_minutes: 6,
-    seo_keywords: ["AI productivity", "Zapier automation"],
+    seo_keywords: ["productivité IA", "automatisation Zapier"],
     faq: [],
     category: {
-      name: "AI Productivity",
+      name: "Productivité IA",
       slug: "ai-productivity",
       color: "emerald",
       icon: "Cpu"
@@ -34,9 +35,9 @@ const MOCK_POSTS = [
   },
   {
     id: "mock-2",
-    title: "3 AI-Powered Side Hustles You Can Build and Launch This Weekend",
+    title: "3 micro-activités IA pour générer des revenus ce week-end",
     slug: "ai-side-hustles-launch-weekend",
-    meta_description: "No code, no budget, just AI. Learn how to launch a digital asset store, a newsletter agency, or localized voiceover service using AI tools.",
+    meta_description: "Construisez des offres rapides de service, des sites de niche ou des outils automatisés à l'aide de l'IA.",
     content: "Content",
     status: "published" as const,
     scheduled_at: null,
@@ -45,10 +46,10 @@ const MOCK_POSTS = [
     featured_image: "https://images.unsplash.com/photo-1559526324-4b87b5e36e44?q=80&w=800&auto=format&fit=crop",
     views_count: 512,
     read_time_minutes: 8,
-    seo_keywords: ["AI business", "side hustle"],
+    seo_keywords: ["entrepreneuriat IA", "revenus passifs"],
     faq: [],
     category: {
-      name: "Money-Making",
+      name: "Générer des revenus",
       slug: "money-making",
       color: "amber",
       icon: "Coins"
@@ -56,9 +57,9 @@ const MOCK_POSTS = [
   },
   {
     id: "mock-3",
-    title: "Ultralearning with LLMs: How I Mastered Advanced Economics in 30 Days",
+    title: "Ultralearning avec les LLM : maîtrisez l'économie avancée en 30 jours",
     slug: "ultralearning-with-llms-30-days",
-    meta_description: "An optimization protocol using prompt engineering and active recall simulators to absorb college-level textbooks in record time.",
+    meta_description: "Optimisez votre apprentissage grâce à des prompts actifs, des fiches de mémorisation et des simulations d'examen.",
     content: "Content",
     status: "published" as const,
     scheduled_at: null,
@@ -67,10 +68,10 @@ const MOCK_POSTS = [
     featured_image: "https://images.unsplash.com/photo-1506784983877-45594efa4cbe?q=80&w=800&auto=format&fit=crop",
     views_count: 289,
     read_time_minutes: 10,
-    seo_keywords: ["learning optimization", "prompt engineering"],
+    seo_keywords: ["apprentissage optimisé", "prompt engineering"],
     faq: [],
     category: {
-      name: "Learning Optimization",
+      name: "Apprentissage optimisé",
       slug: "learning-optimization",
       color: "indigo",
       icon: "GraduationCap"
@@ -79,9 +80,9 @@ const MOCK_POSTS = [
 ];
 
 const MOCK_CATEGORIES = [
-  { id: "1", name: "AI Productivity", slug: "ai-productivity", color: "emerald", icon: "Cpu", description: "Optimize your workflow and save hours every week using standard automations and LLM configurations." },
-  { id: "2", name: "Money-Making", slug: "money-making", color: "amber", icon: "Coins", description: "Launch cash-flowing projects, validate business models, and execute side-hustles enabled by AI." },
-  { id: "3", name: "Learning Optimization", slug: "learning-optimization", color: "indigo", icon: "GraduationCap", description: "Master difficult skills, compress textbooks, and optimize active recall with large language model prompt systems." }
+  { id: "1", name: "Productivité IA", slug: "ai-productivity", color: "emerald", icon: "Cpu", description: "Optimisez votre flux de travail et gagnez plusieurs heures chaque semaine avec des automatisations standard et des configurations LLM." },
+  { id: "2", name: "Générer des revenus", slug: "money-making", color: "amber", icon: "Coins", description: "Lancez des projets générant des revenus, validez des modèles économiques et exécutez des micro-activités amplifiées par l'IA." },
+  { id: "3", name: "Apprentissage optimisé", slug: "learning-optimization", color: "indigo", icon: "GraduationCap", description: "Maîtrisez des compétences complexes, compressez des documents et optimisez le rappel actif avec des systèmes de prompts IA." }
 ];
 
 export default async function CategoryPage(props: CategoryPageProps) {
@@ -93,7 +94,7 @@ export default async function CategoryPage(props: CategoryPageProps) {
 
   try {
     const supabase = await createClient();
-    
+
     // Fetch category
     const { data: catData } = await supabase
       .from("categories")
@@ -103,7 +104,7 @@ export default async function CategoryPage(props: CategoryPageProps) {
 
     if (catData) {
       category = catData;
-      
+
       // Fetch posts for this category
       const nowStr = new Date().toISOString();
       const { data: postsData } = await supabase
@@ -165,7 +166,7 @@ export default async function CategoryPage(props: CategoryPageProps) {
         <div className="max-w-7xl mx-auto space-y-6">
           {/* Breadcrumb */}
           <div className="flex items-center gap-1 text-xs font-semibold text-zinc-455 uppercase tracking-wider">
-            <Link href="/" className="hover:text-indigo-600 transition-colors">Home</Link>
+            <Link href="/" className="hover:text-indigo-600 transition-colors">Accueil</Link>
             <ChevronRight className="w-3.5 h-3.5" />
             <span className="text-zinc-600 dark:text-zinc-300">{category.name}</span>
           </div>
@@ -191,12 +192,12 @@ export default async function CategoryPage(props: CategoryPageProps) {
         {posts.length === 0 ? (
           <div className="py-20 text-center space-y-4">
             <BookOpen className="w-12 h-12 text-zinc-300 dark:text-zinc-650 mx-auto stroke-[1.5]" />
-            <h3 className="text-xl font-semibold">No blueprints published yet</h3>
+            <h3 className="text-xl font-semibold">Aucun guide publié pour le moment</h3>
             <p className="text-zinc-500 max-w-sm mx-auto text-sm">
-              We are working on bringing optimized blueprints to this category. Subscribe to our newsletters or check back later!
+              Nous travaillons à déployer des guides optimisés pour cette catégorie. Revenez bientôt ou abonnez-vous à notre newsletter.
             </p>
             <Link href="/" className="inline-flex text-sm text-indigo-600 hover:underline">
-              Back to Home page
+              Retour à l’accueil
             </Link>
           </div>
         ) : (

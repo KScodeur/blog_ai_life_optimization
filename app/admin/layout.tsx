@@ -83,11 +83,11 @@ export default async function AdminLayout({ children }: AdminLayoutProps) {
   }
 
   const navLinks = [
-    { href: "/admin/dashboard", label: "Dashboard", icon: <LayoutDashboard className="w-4 h-4" /> },
-    { href: "/admin/posts", label: "Manage Posts", icon: <FileText className="w-4 h-4" /> },
-    { href: "/admin/categories", label: "Categories", icon: <FolderKanban className="w-4 h-4" /> },
-    { href: "/admin/generator", label: "AI Generator", icon: <Sparkles className="w-4 h-4" /> },
-    { href: "/admin/analytics", label: "Analytics", icon: <BarChart3 className="w-4 h-4" /> },
+    { href: "/admin/dashboard", label: "Tableau de bord", icon: <LayoutDashboard className="w-4 h-4" /> },
+    { href: "/admin/posts", label: "Gérer les articles", icon: <FileText className="w-4 h-4" /> },
+    { href: "/admin/categories", label: "Catégories", icon: <FolderKanban className="w-4 h-4" /> },
+    { href: "/admin/generator", label: "Générateur IA", icon: <Sparkles className="w-4 h-4" /> },
+    { href: "/admin/analytics", label: "Statistiques", icon: <BarChart3 className="w-4 h-4" /> },
   ];
 
   return (
@@ -122,7 +122,7 @@ export default async function AdminLayout({ children }: AdminLayoutProps) {
             className="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-semibold text-zinc-650 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100 transition-colors"
           >
             <Globe className="w-4 h-4" />
-            <span>Visit Site</span>
+            <span>Visiter le site</span>
           </Link>
         </nav>
 
@@ -148,7 +148,7 @@ export default async function AdminLayout({ children }: AdminLayoutProps) {
               className="w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-semibold text-red-650 hover:text-red-700 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-950/20 transition-all"
             >
               <LogOut className="w-4 h-4" />
-              <span>Log Out</span>
+              <span>Se déconnecter</span>
             </button>
           </form>
         </div>

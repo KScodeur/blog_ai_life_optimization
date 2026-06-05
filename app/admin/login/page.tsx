@@ -37,14 +37,14 @@ export default function LoginPage() {
             Kernoly Blog
           </h1>
           <p className="text-sm text-zinc-500 dark:text-zinc-400">
-            Access the AI Generation & Analytics Dashboard
+            Accédez au tableau de bord de génération IA et aux analyses
           </p>
         </div>
 
         {/* Card */}
         <div className="bg-card border border-zinc-200/60 dark:border-zinc-800/60 rounded-3xl p-8 shadow-xl space-y-6">
           <h2 className="text-xl font-bold text-zinc-900 dark:text-zinc-50">
-            Sign In
+            Connexion
           </h2>
 
           <form onSubmit={handleSubmit} className="space-y-4">
@@ -58,7 +58,7 @@ export default function LoginPage() {
             {/* Email */}
             <div className="space-y-1.5">
               <label htmlFor="email" className="text-xs font-semibold uppercase tracking-wider text-zinc-450 dark:text-zinc-400">
-                Email Address
+                Adresse e-mail
               </label>
               <div className="relative flex items-center">
                 <Mail className="absolute left-3 w-4 h-4 text-zinc-400" />
@@ -76,7 +76,7 @@ export default function LoginPage() {
             {/* Password */}
             <div className="space-y-1.5">
               <label htmlFor="password" className="text-xs font-semibold uppercase tracking-wider text-zinc-450 dark:text-zinc-400">
-                Password
+                Mot de passe
               </label>
               <div className="relative flex items-center">
                 <Lock className="absolute left-3 w-4 h-4 text-zinc-400" />
@@ -97,13 +97,13 @@ export default function LoginPage() {
               disabled={isPending}
               className="w-full py-3 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl text-sm font-semibold transition-all shadow shadow-indigo-600/35 flex items-center justify-center gap-2 disabled:opacity-75 disabled:cursor-not-allowed hover:scale-[1.01] active:scale-[0.99] mt-6"
             >
-              {isPending ? (
+                  {isPending ? (
                 <>
                   <Loader2 className="w-4 h-4 animate-spin" />
-                  <span>Verifying Credentials...</span>
+                  <span>Vérification en cours…</span>
                 </>
               ) : (
-                <span>Sign In to Dashboard</span>
+                <span>Se connecter au tableau de bord</span>
               )}
             </button>
           </form>

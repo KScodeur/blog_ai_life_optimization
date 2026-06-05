@@ -20,9 +20,9 @@ const MOCK_STATS = {
   bounceRate: "24.5%",
   viewsHistory: [142, 189, 134, 155, 212, 310, 289, 342, 312, 289, 412, 450],
   topPosts: [
-    { title: "The Ultimate AI Workflow: Save 15 Hours Every Week", slug: "ultimate-ai-workflow-save-hours", views: 342, category: "AI Productivity" },
-    { title: "3 AI-Powered Side Hustles You Can Launch This Weekend", slug: "ai-side-hustles-launch-weekend", views: 512, category: "Money-Making" },
-    { title: "Ultralearning with LLMs: Master Economics in 30 Days", slug: "ultralearning-with-llms-30-days", views: 289, category: "Learning Optimization" },
+    { title: "The Ultimate AI Workflow: Save 15 Hours Every Week", slug: "ultimate-ai-workflow-save-hours", views: 342, category: "Productivité IA" },
+    { title: "3 AI-Powered Side Hustles You Can Launch This Weekend", slug: "ai-side-hustles-launch-weekend", views: 512, category: "Génération de revenus" },
+    { title: "Ultralearning with LLMs: Master Economics in 30 Days", slug: "ultralearning-with-llms-30-days", views: 289, category: "Optimisation de l'apprentissage" },
   ]
 };
 
@@ -140,10 +140,10 @@ export default async function AdminDashboard() {
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>
           <h1 className="text-3xl font-extrabold tracking-tight text-zinc-900 dark:text-zinc-50">
-            Dashboard
+            Tableau de bord
           </h1>
           <p className="text-zinc-500 dark:text-zinc-400 text-sm">
-            Overview of your blog platforms traffic, optimization, and content velocity.
+            Vue d'ensemble du trafic, des optimisations et de la cadence de publication.
           </p>
         </div>
 
@@ -153,7 +153,7 @@ export default async function AdminDashboard() {
             className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold shadow shadow-indigo-600/35 transition-all hover:scale-[1.02]"
           >
             <Sparkles className="w-3.5 h-3.5" />
-            <span>Generate with AI</span>
+            <span>Générer avec l'IA</span>
           </Link>
           
           <Link
@@ -161,20 +161,79 @@ export default async function AdminDashboard() {
             className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-zinc-250 dark:border-zinc-800 bg-card hover:bg-zinc-50 dark:hover:bg-zinc-800/40 text-zinc-850 dark:text-zinc-200 text-xs font-semibold shadow-sm transition-all"
           >
             <Plus className="w-3.5 h-3.5" />
-            <span>New Article</span>
+            <span>Nouvel article</span>
           </Link>
         </div>
       </div>
 
       {/* Database Warning */}
       {!dbActive && (
-        <div className="p-4 rounded-xl border border-dashed border-amber-250 bg-amber-50/50 text-amber-800 dark:bg-amber-950/20 dark:border-amber-900/40 dark:text-amber-300 flex items-center justify-between gap-4 text-sm">
+          <div className="p-4 rounded-xl border border-dashed border-amber-250 bg-amber-50/50 text-amber-800 dark:bg-amber-950/20 dark:border-amber-900/40 dark:text-amber-300 flex items-center justify-between gap-4 text-sm">
           <div className="flex items-center gap-2">
-            <Sparkles className="w-4 h-4 flex-shrink-0" />
-            <span>Showing mock analytics. Setup your Supabase keys in `.env.local` and run the `supabase_schema.sql` script to record real statistics.</span>
+            <Sparkles className="w-4 h-4 shrink-0" />
+            <span>Statistiques fictives affichées. Configurez vos clés Supabase dans `.env.local` et exécutez `supabase_schema.sql` pour activer les vraies statistiques.</span>
           </div>
         </div>
       )}
+
+      {/* Create Content Section */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {/* AI Generation Card */}
+        <Link
+          href="/admin/generator"
+          className="group relative overflow-hidden rounded-3xl border border-indigo-200/50 dark:border-indigo-900/30 bg-linear-to-br from-indigo-50 to-purple-50 dark:from-indigo-950/20 dark:to-purple-950/20 p-8 transition-all hover:shadow-xl hover:scale-[1.02] hover:border-indigo-300 dark:hover:border-indigo-800"
+        >
+          <div className="absolute top-0 right-0 w-32 h-32 bg-linear-to-br from-indigo-400/10 to-purple-400/10 rounded-full -mr-16 -mt-16 group-hover:scale-125 transition-transform duration-300" />
+          
+          <div className="relative space-y-4">
+            <div className="inline-flex p-3 rounded-2xl bg-indigo-600 text-white">
+              <Sparkles className="w-6 h-6" />
+            </div>
+            
+            <div className="space-y-2">
+              <h3 className="text-2xl font-extrabold text-indigo-900 dark:text-indigo-100">
+                Générer avec l'IA
+              </h3>
+              <p className="text-sm text-indigo-700 dark:text-indigo-300">
+                Laissez l'IA rédiger des articles percutants à partir de votre sujet. Rapide, simple et prêt à publier.
+              </p>
+            </div>
+
+            <div className="pt-4 flex items-center gap-2 text-indigo-600 dark:text-indigo-400 font-semibold text-sm group-hover:gap-3 transition-all">
+              <span>Démarrer la génération</span>
+              <ArrowUpRight className="w-4 h-4" />
+            </div>
+          </div>
+        </Link>
+
+        {/* Manual Creation Card */}
+        <Link
+          href="/admin/posts/new"
+          className="group relative overflow-hidden rounded-3xl border border-amber-200/50 dark:border-amber-900/30 bg-linear-to-br from-amber-50 to-orange-50 dark:from-amber-950/20 dark:to-orange-950/20 p-8 transition-all hover:shadow-xl hover:scale-[1.02] hover:border-amber-300 dark:hover:border-amber-800"
+        >
+          <div className="absolute top-0 right-0 w-32 h-32 bg-linear-to-br from-amber-400/10 to-orange-400/10 rounded-full -mr-16 -mt-16 group-hover:scale-125 transition-transform duration-300" />
+          
+              <div className="relative space-y-4">
+            <div className="inline-flex p-3 rounded-2xl bg-amber-600 text-white">
+              <Plus className="w-6 h-6" />
+            </div>
+            
+            <div className="space-y-2">
+              <h3 className="text-2xl font-extrabold text-amber-900 dark:text-amber-100">
+                Rédiger manuellement
+              </h3>
+              <p className="text-sm text-amber-700 dark:text-amber-300">
+                Rédigez votre article depuis zéro avec contrôle total sur le contenu, le format et le SEO.
+              </p>
+            </div>
+
+            <div className="pt-4 flex items-center gap-2 text-amber-600 dark:text-amber-400 font-semibold text-sm group-hover:gap-3 transition-all">
+              <span>Créer un article</span>
+              <ArrowUpRight className="w-4 h-4" />
+            </div>
+          </div>
+        </Link>
+      </div>
 
       {/* Key Metric Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -185,7 +244,7 @@ export default async function AdminDashboard() {
           </div>
           <div>
             <p className="text-xs font-bold text-zinc-400 dark:text-zinc-500 uppercase tracking-wider">
-              Total Page Views
+              Vues totales
             </p>
             <p className="text-2xl font-extrabold text-zinc-900 dark:text-zinc-50 mt-1">
               {stats.totalViews.toLocaleString()}
@@ -200,7 +259,7 @@ export default async function AdminDashboard() {
           </div>
           <div>
             <p className="text-xs font-bold text-zinc-400 dark:text-zinc-500 uppercase tracking-wider">
-              Unique Readers
+              Lecteurs uniques
             </p>
             <p className="text-2xl font-extrabold text-zinc-900 dark:text-zinc-50 mt-1">
               {stats.uniqueVisitors.toLocaleString()}
@@ -215,7 +274,7 @@ export default async function AdminDashboard() {
           </div>
           <div>
             <p className="text-xs font-bold text-zinc-400 dark:text-zinc-500 uppercase tracking-wider">
-              Avg. Read Duration
+              Durée moyenne de lecture
             </p>
             <p className="text-2xl font-extrabold text-zinc-900 dark:text-zinc-50 mt-1">
               {stats.avgReadTimeMin} min
@@ -230,7 +289,7 @@ export default async function AdminDashboard() {
           </div>
           <div>
             <p className="text-xs font-bold text-zinc-400 dark:text-zinc-500 uppercase tracking-wider">
-              Bounce Rate
+              Taux de rebond
             </p>
             <p className="text-2xl font-extrabold text-zinc-900 dark:text-zinc-50 mt-1">
               {stats.bounceRate}
@@ -244,9 +303,9 @@ export default async function AdminDashboard() {
         <div className="lg:col-span-2 bg-card border border-zinc-200/60 dark:border-zinc-800/60 rounded-2xl p-6 shadow-sm space-y-4">
           <div className="flex items-center justify-between">
             <h2 className="text-lg font-bold text-zinc-900 dark:text-zinc-50">
-              Views Trend
+              Tendance des vues
             </h2>
-            <span className="text-xs text-zinc-450 dark:text-zinc-500">Last 12 Days</span>
+            <span className="text-xs text-zinc-450 dark:text-zinc-500">12 derniers jours</span>
           </div>
 
           {/* SVG line chart */}
@@ -300,7 +359,7 @@ export default async function AdminDashboard() {
         {/* Top Content List */}
         <div className="bg-card border border-zinc-200/60 dark:border-zinc-800/60 rounded-2xl p-6 shadow-sm space-y-6">
           <h2 className="text-lg font-bold text-zinc-900 dark:text-zinc-50">
-            Top Performing Strategies
+            Meilleurs articles
           </h2>
 
           <div className="space-y-4">
@@ -325,7 +384,7 @@ export default async function AdminDashboard() {
                   <p className="text-sm font-extrabold text-zinc-900 dark:text-zinc-100">
                     {post.views}
                   </p>
-                  <p className="text-xs text-zinc-400">views</p>
+                  <p className="text-xs text-zinc-400">vues</p>
                 </div>
               </div>
             ))}

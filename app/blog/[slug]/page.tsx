@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, Calendar, Clock, Eye, Cpu, Coins, GraduationCap, BookOpen } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import { formatDate } from "@/lib/utils";
-import FAQ from "@/components/FAQ";
+import FAQClient from "@/components/FAQClient";
 import AnalyticsTracker from "@/components/AnalyticsTracker";
 import { Metadata } from "next";
 import ShareButton from "@/components/ShareButton";
@@ -410,7 +410,7 @@ export default async function BlogPostPage(props: BlogPostProps) {
           className="inline-flex items-center gap-1.5 text-sm text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white transition-colors"
         >
           <ArrowLeft className="w-4 h-4" />
-          <span>Back to blueprints</span>
+          <span>Retour aux plans</span>
         </Link>
 
         {/* Heading metadata */}
@@ -424,7 +424,7 @@ export default async function BlogPostPage(props: BlogPostProps) {
             )}
             <span className="text-zinc-450 text-xs flex items-center gap-1">
               <Clock className="w-3.5 h-3.5" />
-              <span>{post.read_time_minutes} min read</span>
+              <span>{post.read_time_minutes} min de lecture</span>
             </span>
           </div>
 
@@ -440,7 +440,7 @@ export default async function BlogPostPage(props: BlogPostProps) {
               </div>
               <div className="flex items-center gap-1.5">
                 <Eye className="w-4 h-4" />
-                <span>{post.views_count} views</span>
+                <span>{post.views_count} vues</span>
               </div>
             </div>
 
@@ -467,7 +467,7 @@ export default async function BlogPostPage(props: BlogPostProps) {
 
         {/* FAQ Section */}
         {post.faq && post.faq.length > 0 && (
-          <FAQ items={post.faq} />
+          <FAQClient items={post.faq} />
         )}
       </div>
 

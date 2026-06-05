@@ -58,7 +58,27 @@ export async function savePost(
 
   // Get current authenticated user to assign as author
   const { data: { user } } = await supabase.auth.getUser();
-  const author_id = user?.id || null;
+  if (!user) return { error: "Utilisateur non authentifié" };
+
+  const { data: profile, error: profileError } = await supabase
+    .from("profiles")
+    .select("role")
+    .eq("id", user.id)
+    .maybeSingle();
+
+  if (profileError) {
+    return { error: `Impossible de lire le profil : ${profileError.message}` };
+  }
+
+  if (!profile) {
+    return { error: "Profil introuvable pour cet utilisateur" };
+  }
+
+  if (!['admin', 'editor'].includes(profile.role)) {
+    return { error: `Rôle non autorisé : ${profile.role ?? 'inconnu'}` };
+  }
+
+  const author_id = user.id;
 
   const payload: any = {
     title,

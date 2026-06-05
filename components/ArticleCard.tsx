@@ -86,10 +86,10 @@ export default function ArticleCard({ post, priority = false }: ArticleCardProps
               {post.category.name}
             </span>
           )}
-          
+
           <span className="flex items-center gap-1 text-xs text-zinc-400 dark:text-zinc-500">
             <Clock className="w-3.5 h-3.5" />
-            <span>{post.read_time_minutes} min read</span>
+            <span>{post.read_time_minutes} min de lecture</span>
           </span>
         </div>
 
@@ -110,7 +110,7 @@ export default function ArticleCard({ post, priority = false }: ArticleCardProps
 
           <div className="flex items-center gap-1">
             <Eye className="w-3.5 h-3.5" />
-            <span>{post.views_count} views</span>
+            <span>{post.views_count} vues</span>
           </div>
         </div>
       </div>

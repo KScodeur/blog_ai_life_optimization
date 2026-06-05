@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { ChevronDown } from "lucide-react";
 
 interface FAQItem {
@@ -14,13 +14,18 @@ interface FAQProps {
 
 export default function FAQ({ items }: FAQProps) {
   const [openIndexes, setOpenIndexes] = useState<number[]>([]);
+  const [isClient, setIsClient] = useState(false);
+
+  useEffect(() => {
+    setIsClient(true);
+  }, [items]);
 
   const toggleIndex = (index: number) => {
-    if (openIndexes.includes(index)) {
-      setOpenIndexes(openIndexes.filter((i) => i !== index));
-    } else {
-      setOpenIndexes([...openIndexes, index]);
-    }
+    setOpenIndexes((prevOpenIndexes) =>
+      prevOpenIndexes.includes(index)
+        ? prevOpenIndexes.filter((i) => i !== index)
+        : [...prevOpenIndexes, index]
+    );
   };
 
   if (!items || items.length === 0) return null;
@@ -28,7 +33,7 @@ export default function FAQ({ items }: FAQProps) {
   return (
     <div className="w-full space-y-4 border-t border-zinc-200 dark:border-zinc-800 pt-8 mt-12">
       <h3 className="text-2xl font-bold text-zinc-900 dark:text-zinc-50 tracking-tight mb-6">
-        Frequently Asked Questions
+        Questions fréquemment posées
       </h3>
       <div className="space-y-3">
         {items.map((item, index) => {
@@ -39,18 +44,18 @@ export default function FAQ({ items }: FAQProps) {
               className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-card overflow-hidden transition-colors"
             >
               <button
+                type="button"
                 onClick={() => toggleIndex(index)}
                 className="w-full px-5 py-4 text-left flex items-center justify-between font-semibold text-zinc-900 dark:text-zinc-50 hover:bg-zinc-50 dark:hover:bg-zinc-800/30 transition-colors"
                 aria-expanded={isOpen}
               >
                 <span>{item.question}</span>
                 <ChevronDown
-                  className={`w-4 h-4 text-zinc-500 transition-transform duration-200 ${
-                    isOpen ? "transform rotate-180" : ""
-                  }`}
+                  className={`w-4 h-4 text-zinc-500 transition-transform duration-200 ${isOpen ? "transform rotate-180" : ""
+                    }`}
                 />
               </button>
-              
+
               {isOpen && (
                 <div className="px-5 pb-4 text-sm leading-relaxed text-zinc-650 dark:text-zinc-400 animate-fade-in">
                   <div className="pt-2 border-t border-zinc-100 dark:border-zinc-800/50">
