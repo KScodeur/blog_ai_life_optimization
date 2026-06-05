@@ -1,15 +1,15 @@
 import { redirect } from "next/navigation";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
-import { 
-  Eye, 
-  Users, 
-  Clock, 
-  TrendingUp, 
-  Sparkles, 
-  Plus, 
-  FileText, 
-  ArrowUpRight 
+import {
+  Eye,
+  Users,
+  Clock,
+  TrendingUp,
+  Sparkles,
+  Plus,
+  FileText,
+  ArrowUpRight
 } from "lucide-react";
 
 // Mock analytics data if DB is empty
@@ -40,17 +40,21 @@ export default async function AdminDashboard() {
 
   try {
     // Attempt to pull real statistics from the DB
-    // Get total views count
-    const { count: totalViews } = await supabase
-      .from("analytics_events")
-      .select("*", { count: "exact", head: true })
-      .eq("event_type", "view");
+    // Query all published posts to get total views count
+    const { data: dbPosts } = await supabase
+      .from("posts")
+      .select("title, slug, views_count, category:categories(name)")
+      .eq("status", "published")
+      .order("views_count", { ascending: false });
+
+    // Calculate total views from all posts
+    const totalViews = dbPosts?.reduce((sum, p) => sum + (p.views_count || 0), 0) || 0;
 
     // Get unique visitors count
     const { data: uniqueData } = await supabase
       .from("analytics_events")
       .select("visitor_id");
-    
+
     const uniqueVisitors = new Set(uniqueData?.map(d => d.visitor_id)).size;
 
     // Get total read pings
@@ -60,27 +64,19 @@ export default async function AdminDashboard() {
       .eq("event_type", "ping");
 
     const totalReadSeconds = pings?.reduce((sum, p) => sum + p.duration_seconds, 0) || 0;
-    const avgReadTimeMin = uniqueVisitors > 0 
-      ? Math.round((totalReadSeconds / 60 / uniqueVisitors) * 10) / 10 
+    const avgReadTimeMin = uniqueVisitors > 0
+      ? Math.round((totalReadSeconds / 60 / uniqueVisitors) * 10) / 10
       : 0;
-
-    // Query top posts
-    const { data: dbPosts } = await supabase
-      .from("posts")
-      .select("title, slug, views_count, category:categories(name)")
-      .eq("status", "published")
-      .order("views_count", { ascending: false })
-      .limit(5);
 
     if (totalViews && totalViews > 0) {
       dbActive = true;
-      
+
       // Calculate bounce rate (sessions with total views = 1 and 0 pings / total sessions)
       // Since this is a simple dashboard, we can approximate bounce rate
       const { data: sessionPings } = await supabase
         .from("analytics_events")
         .select("session_id, event_type");
-        
+
       const sessionMap: { [key: string]: boolean } = {};
       sessionPings?.forEach(p => {
         if (p.event_type === "ping") {
@@ -90,8 +86,8 @@ export default async function AdminDashboard() {
       const totalSessions = new Set(sessionPings?.map(s => s.session_id)).size;
       const activeSessions = Object.keys(sessionMap).length;
       const bouncedSessions = totalSessions - activeSessions;
-      const bounceRate = totalSessions > 0 
-        ? `${Math.round((bouncedSessions / totalSessions) * 1000) / 10}%` 
+      const bounceRate = totalSessions > 0
+        ? `${Math.round((bouncedSessions / totalSessions) * 1000) / 10}%`
         : "0%";
 
       stats = {
@@ -100,7 +96,7 @@ export default async function AdminDashboard() {
         avgReadTimeMin,
         bounceRate,
         viewsHistory: [5, 12, 23, totalViews / 4, totalViews / 3, totalViews / 2, totalViews], // Simple interpolation
-        topPosts: (dbPosts || []).map(p => ({
+        topPosts: (dbPosts || []).slice(0, 5).map(p => ({
           title: p.title,
           slug: p.slug,
           views: p.views_count,
@@ -119,7 +115,7 @@ export default async function AdminDashboard() {
     const padding = 20;
     const maxValue = Math.max(...data, 10);
     const stepX = (width - padding * 2) / (data.length - 1);
-    
+
     const points = data.map((val, idx) => {
       const x = padding + idx * stepX;
       const y = height - padding - ((val / maxValue) * (height - padding * 2));
@@ -128,7 +124,7 @@ export default async function AdminDashboard() {
 
     const linePath = `M ${points[0].x} ${points[0].y} ` + points.slice(1).map(p => `L ${p.x} ${p.y}`).join(" ");
     const areaPath = `${linePath} L ${points[points.length - 1].x} ${height - padding} L ${points[0].x} ${height - padding} Z`;
-    
+
     return { linePath, areaPath, points };
   };
 
@@ -155,7 +151,7 @@ export default async function AdminDashboard() {
             <Sparkles className="w-3.5 h-3.5" />
             <span>Générer avec l'IA</span>
           </Link>
-          
+
           <Link
             href="/admin/posts/new"
             className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-zinc-250 dark:border-zinc-800 bg-card hover:bg-zinc-50 dark:hover:bg-zinc-800/40 text-zinc-850 dark:text-zinc-200 text-xs font-semibold shadow-sm transition-all"
@@ -168,7 +164,7 @@ export default async function AdminDashboard() {
 
       {/* Database Warning */}
       {!dbActive && (
-          <div className="p-4 rounded-xl border border-dashed border-amber-250 bg-amber-50/50 text-amber-800 dark:bg-amber-950/20 dark:border-amber-900/40 dark:text-amber-300 flex items-center justify-between gap-4 text-sm">
+        <div className="p-4 rounded-xl border border-dashed border-amber-250 bg-amber-50/50 text-amber-800 dark:bg-amber-950/20 dark:border-amber-900/40 dark:text-amber-300 flex items-center justify-between gap-4 text-sm">
           <div className="flex items-center gap-2">
             <Sparkles className="w-4 h-4 shrink-0" />
             <span>Statistiques fictives affichées. Configurez vos clés Supabase dans `.env.local` et exécutez `supabase_schema.sql` pour activer les vraies statistiques.</span>
@@ -184,12 +180,12 @@ export default async function AdminDashboard() {
           className="group relative overflow-hidden rounded-3xl border border-indigo-200/50 dark:border-indigo-900/30 bg-linear-to-br from-indigo-50 to-purple-50 dark:from-indigo-950/20 dark:to-purple-950/20 p-8 transition-all hover:shadow-xl hover:scale-[1.02] hover:border-indigo-300 dark:hover:border-indigo-800"
         >
           <div className="absolute top-0 right-0 w-32 h-32 bg-linear-to-br from-indigo-400/10 to-purple-400/10 rounded-full -mr-16 -mt-16 group-hover:scale-125 transition-transform duration-300" />
-          
+
           <div className="relative space-y-4">
             <div className="inline-flex p-3 rounded-2xl bg-indigo-600 text-white">
               <Sparkles className="w-6 h-6" />
             </div>
-            
+
             <div className="space-y-2">
               <h3 className="text-2xl font-extrabold text-indigo-900 dark:text-indigo-100">
                 Générer avec l'IA
@@ -212,12 +208,12 @@ export default async function AdminDashboard() {
           className="group relative overflow-hidden rounded-3xl border border-amber-200/50 dark:border-amber-900/30 bg-linear-to-br from-amber-50 to-orange-50 dark:from-amber-950/20 dark:to-orange-950/20 p-8 transition-all hover:shadow-xl hover:scale-[1.02] hover:border-amber-300 dark:hover:border-amber-800"
         >
           <div className="absolute top-0 right-0 w-32 h-32 bg-linear-to-br from-amber-400/10 to-orange-400/10 rounded-full -mr-16 -mt-16 group-hover:scale-125 transition-transform duration-300" />
-          
-              <div className="relative space-y-4">
+
+          <div className="relative space-y-4">
             <div className="inline-flex p-3 rounded-2xl bg-amber-600 text-white">
               <Plus className="w-6 h-6" />
             </div>
-            
+
             <div className="space-y-2">
               <h3 className="text-2xl font-extrabold text-amber-900 dark:text-amber-100">
                 Rédiger manuellement

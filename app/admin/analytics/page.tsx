@@ -2,16 +2,16 @@
 
 import { useState, useEffect } from "react";
 import { createClient } from "@/lib/supabase/client";
-import { 
-  BarChart3, 
-  Eye, 
-  Users, 
-  Clock, 
-  TrendingUp, 
-  Loader2, 
-  Globe, 
-  Compass, 
-  ArrowLeft 
+import {
+  BarChart3,
+  Eye,
+  Users,
+  Clock,
+  TrendingUp,
+  Loader2,
+  Globe,
+  Compass,
+  ArrowLeft
 } from "lucide-react";
 import Link from "next/link";
 
@@ -30,46 +30,16 @@ interface DailyView {
   views: number;
 }
 
-const MOCK_DAILY_VIEWS: DailyView[] = [
-  { date: "May 21", views: 45 },
-  { date: "May 22", views: 78 },
-  { date: "May 23", views: 62 },
-  { date: "May 24", views: 90 },
-  { date: "May 25", views: 120 },
-  { date: "May 26", views: 145 },
-  { date: "May 27", views: 110 },
-  { date: "May 28", views: 165 },
-  { date: "May 29", views: 210 },
-  { date: "May 30", views: 245 },
-  { date: "May 31", views: 289 },
-  { date: "Jun 01", views: 320 },
-];
-
-const MOCK_REFERRERS: ReferrerStat[] = [
-  { source: "Google Search", count: 489 },
-  { source: "Direct Traffic", count: 284 },
-  { source: "Twitter / X", count: 189 },
-  { source: "LinkedIn", count: 112 },
-  { source: "GitHub Discussions", count: 69 },
-];
-
-const MOCK_BROWSERS: BrowserStat[] = [
-  { browser: "Chrome", count: 689 },
-  { browser: "Safari", count: 242 },
-  { browser: "Firefox", count: 120 },
-  { browser: "Edge", count: 92 },
-];
-
 export default function AnalyticsReportsPage() {
   const [loading, setLoading] = useState(true);
   const [dbActive, setDbActive] = useState(false);
-  const [totalViews, setTotalViews] = useState(1143);
-  const [uniqueVisitors, setUniqueVisitors] = useState(814);
-  const [avgReadTime, setAvgReadTime] = useState(4.8);
-  const [bounceRate, setBounceRate] = useState("24.5%");
-  const [dailyViews, setDailyViews] = useState<DailyView[]>(MOCK_DAILY_VIEWS);
-  const [referrers, setReferrers] = useState<ReferrerStat[]>(MOCK_REFERRERS);
-  const [browsers, setBrowsers] = useState<BrowserStat[]>(MOCK_BROWSERS);
+  const [totalViews, setTotalViews] = useState(0);
+  const [uniqueVisitors, setUniqueVisitors] = useState(0);
+  const [avgReadTime, setAvgReadTime] = useState(0);
+  const [bounceRate, setBounceRate] = useState("0%");
+  const [dailyViews, setDailyViews] = useState<DailyView[]>([]);
+  const [referrers, setReferrers] = useState<ReferrerStat[]>([]);
+  const [browsers, setBrowsers] = useState<BrowserStat[]>([]);
 
   const supabase = createClient();
 
@@ -82,105 +52,104 @@ export default function AnalyticsReportsPage() {
       }
 
       try {
-        // Query total page views
-        const { count: viewCount } = await supabase
+        // Query total page views from article counters
+        const { data: posts } = await supabase
+          .from("posts")
+          .select("views_count")
+          .eq("status", "published");
+
+        const viewCount = posts?.reduce((sum, post) => sum + (post.views_count || 0), 0) || 0;
+        setDbActive(true);
+        setTotalViews(viewCount);
+
+        // Get unique visitors count
+        const { data: uniqueData } = await supabase
           .from("analytics_events")
-          .select("*", { count: "exact", head: true })
-          .eq("event_type", "view");
+          .select("visitor_id, referrer, user_agent, created_at");
 
-        if (viewCount && viewCount > 0) {
-          setDbActive(true);
-          setTotalViews(viewCount);
+        const visitorIds = uniqueData?.map((d) => d.visitor_id) || [];
+        const uniqueCount = new Set(visitorIds).size;
+        setUniqueVisitors(uniqueCount);
 
-          // Get unique visitors count
-          const { data: uniqueData } = await supabase
-            .from("analytics_events")
-            .select("visitor_id, referrer, user_agent, created_at");
+        // Get total read seconds from pings
+        const { data: pings } = await supabase
+          .from("analytics_events")
+          .select("duration_seconds")
+          .eq("event_type", "ping");
 
-          const visitorIds = uniqueData?.map((d) => d.visitor_id) || [];
-          const uniqueCount = new Set(visitorIds).size;
-          setUniqueVisitors(uniqueCount);
+        const totalReadSeconds = pings?.reduce((sum, p) => sum + p.duration_seconds, 0) || 0;
+        const avgMin = uniqueCount > 0 ? Math.round((totalReadSeconds / 60 / uniqueCount) * 10) / 10 : 0;
+        setAvgReadTime(avgMin);
 
-          // Get total read seconds from pings
-          const { data: pings } = await supabase
-            .from("analytics_events")
-            .select("duration_seconds")
-            .eq("event_type", "ping");
+        // Calculate Referrers
+        const refCounts: { [key: string]: number } = {};
+        const browserCounts: { [key: string]: number } = {};
 
-          const totalReadSeconds = pings?.reduce((sum, p) => sum + p.duration_seconds, 0) || 0;
-          const avgMin = uniqueCount > 0 ? Math.round((totalReadSeconds / 60 / uniqueCount) * 10) / 10 : 0;
-          setAvgReadTime(avgMin);
-
-          // Calculate Referrers
-          const refCounts: { [key: string]: number } = {};
-          const browserCounts: { [key: string]: number } = {};
-          
-          uniqueData?.forEach((d) => {
-            // Referrers
-            let source = "Direct Traffic";
-            if (d.referrer) {
-              try {
-                const url = new URL(d.referrer);
-                source = url.hostname.replace("www.", "");
-              } catch {
-                source = d.referrer;
-              }
+        uniqueData?.forEach((d) => {
+          // Referrers
+          let source = "Direct Traffic";
+          if (d.referrer) {
+            try {
+              const url = new URL(d.referrer);
+              source = url.hostname.replace("www.", "");
+            } catch (e) {
+              source = d.referrer;
             }
-            refCounts[source] = (refCounts[source] || 0) + 1;
-
-            // User Agent parsing for browsers
-            const ua = d.user_agent ? d.user_agent.toLowerCase() : "";
-            let browser = "Other";
-            if (ua.includes("chrome") && !ua.includes("edg") && !ua.includes("opr")) browser = "Chrome";
-            else if (ua.includes("safari") && !ua.includes("chrome")) browser = "Safari";
-            else if (ua.includes("firefox")) browser = "Firefox";
-            else if (ua.includes("edg")) browser = "Edge";
-            browserCounts[browser] = (browserCounts[browser] || 0) + 1;
-          });
-
-          // Sort and set referrers
-          const sortedRefs = Object.keys(refCounts)
-            .map((source) => ({ source, count: refCounts[source] }))
-            .sort((a, b) => b.count - a.count)
-            .slice(0, 5);
-          setReferrers(sortedRefs.length > 0 ? sortedRefs : MOCK_REFERRERS);
-
-          // Sort and set browsers
-          const sortedBrowsers = Object.keys(browserCounts)
-            .map((browser) => ({ browser, count: browserCounts[browser] }))
-            .sort((a, b) => b.count - a.count);
-          setBrowsers(sortedBrowsers.length > 0 ? sortedBrowsers : MOCK_BROWSERS);
-
-          // Calculate Bounce Rate
-          const { data: sessionData } = await supabase
-            .from("analytics_events")
-            .select("session_id, event_type");
-            
-          const activeSessions: { [key: string]: boolean } = {};
-          sessionData?.forEach((s) => {
-            if (s.event_type === "ping") activeSessions[s.session_id] = true;
-          });
-          const totalSess = new Set(sessionData?.map(s => s.session_id)).size;
-          const activeSess = Object.keys(activeSessions).length;
-          const bouncedSess = totalSess - activeSess;
-          const rate = totalSess > 0 ? `${Math.round((bouncedSess / totalSess) * 1000) / 10}%` : "0%";
-          setBounceRate(rate);
-
-          // Build dynamic daily views history for the last 12 days
-          const viewsByDate: { [key: string]: number } = {};
-          uniqueData?.forEach((d) => {
-            const dateStr = new Date(d.created_at).toLocaleDateString("en-US", { month: "short", day: "2-digit" });
-            viewsByDate[dateStr] = (viewsByDate[dateStr] || 0) + 1;
-          });
-
-          const sortedDaily = Object.keys(viewsByDate)
-            .map((date) => ({ date, views: viewsByDate[date] }))
-            .sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime())
-            .slice(-12);
-            
-          if (sortedDaily.length > 1) {
-            setDailyViews(sortedDaily);
           }
+          refCounts[source] = (refCounts[source] || 0) + 1;
+
+          // User Agent parsing for browsers
+          const ua = d.user_agent ? d.user_agent.toLowerCase() : "";
+          let browser = "Other";
+          if (ua.includes("chrome") && !ua.includes("edg") && !ua.includes("opr")) browser = "Chrome";
+          else if (ua.includes("safari") && !ua.includes("chrome")) browser = "Safari";
+          else if (ua.includes("firefox")) browser = "Firefox";
+          else if (ua.includes("edg")) browser = "Edge";
+          browserCounts[browser] = (browserCounts[browser] || 0) + 1;
+        });
+
+        // Sort and set referrers
+        const sortedRefs = Object.keys(refCounts)
+          .map((source) => ({ source, count: refCounts[source] }))
+          .sort((a, b) => b.count - a.count)
+          .slice(0, 5);
+        setReferrers(sortedRefs);
+
+        // Sort and set browsers
+        const sortedBrowsers = Object.keys(browserCounts)
+          .map((browser) => ({ browser, count: browserCounts[browser] }))
+          .sort((a, b) => b.count - a.count);
+        setBrowsers(sortedBrowsers);
+
+        // Calculate Bounce Rate
+        const { data: sessionData } = await supabase
+          .from("analytics_events")
+          .select("session_id, event_type");
+
+        const activeSessions: { [key: string]: boolean } = {};
+        sessionData?.forEach((s) => {
+          if (s.event_type === "ping") activeSessions[s.session_id] = true;
+        });
+        const totalSess = new Set(sessionData?.map(s => s.session_id)).size;
+        const activeSess = Object.keys(activeSessions).length;
+        const bouncedSess = totalSess - activeSess;
+        const rate = totalSess > 0 ? `${Math.round((bouncedSess / totalSess) * 1000) / 10}%` : "0%";
+        setBounceRate(rate);
+
+        // Build dynamic daily views history for the last 12 days
+        const viewsByDate: { [key: string]: number } = {};
+        uniqueData?.forEach((d) => {
+          const dateStr = new Date(d.created_at).toLocaleDateString("en-US", { month: "short", day: "2-digit" });
+          viewsByDate[dateStr] = (viewsByDate[dateStr] || 0) + 1;
+        });
+
+        const sortedDaily = Object.keys(viewsByDate)
+          .map((date) => ({ date, views: viewsByDate[date] }))
+          .sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime())
+          .slice(-12);
+
+        if (sortedDaily.length > 1) {
+          setDailyViews(sortedDaily);
         }
       } catch (err) {
         console.warn("Could not query DB analytics reports, using mocks:", err);
@@ -195,18 +164,25 @@ export default function AnalyticsReportsPage() {
     const width = 600;
     const height = 180;
     const padding = 20;
+
+    if (data.length === 0) {
+      return { linePath: "", areaPath: "", points: [] };
+    }
+
     const maxValue = Math.max(...data.map(d => d.views), 10);
     const stepX = (width - padding * 2) / (data.length - 1);
-    
+
     const points = data.map((d, idx) => {
       const x = padding + idx * stepX;
       const y = height - padding - ((d.views / maxValue) * (height - padding * 2));
       return { x, y };
     });
 
-    const linePath = `M ${points[0].x} ${points[0].y} ` + points.slice(1).map(p => `L ${p.x} ${p.y}`).join(" ");
-    const areaPath = `${linePath} L ${points[points.length - 1].x} ${height - padding} L ${points[0].x} ${height - padding} Z`;
-    
+    const firstPoint = points[0];
+    const lastPoint = points[points.length - 1];
+    const linePath = `M ${firstPoint.x} ${firstPoint.y} ` + points.slice(1).map(p => `L ${p.x} ${p.y}`).join(" ");
+    const areaPath = `${linePath} L ${lastPoint.x} ${height - padding} L ${firstPoint.x} ${height - padding} Z`;
+
     return { linePath, areaPath, points };
   };
 
