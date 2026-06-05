@@ -1,16 +1,16 @@
 "use client";
 
 import { useState, useEffect, useTransition } from "react";
-import { createCategory, deleteCategory } from "./actions";
+import { createCategory, deleteCategory, updateCategory } from "./actions";
 import { createClient } from "@/lib/supabase/client";
-import { 
-  Cpu, 
-  Coins, 
-  GraduationCap, 
-  BookOpen, 
-  Trash2, 
-  Plus, 
-  Loader2, 
+import {
+  Cpu,
+  Coins,
+  GraduationCap,
+  BookOpen,
+  Trash2,
+  Plus,
+  Loader2,
   AlertCircle,
   HelpCircle,
   Check, MessageCircle, Settings, Star
@@ -34,6 +34,12 @@ export default function CategoriesPage() {
   const [formError, setFormError] = useState<string | null>(null);
   const [activeColor, setActiveColor] = useState("indigo");
   const [activeIcon, setActiveIcon] = useState("BookOpen");
+  const [editingId, setEditingId] = useState<string | null>(null);
+  const [editName, setEditName] = useState("");
+  const [editSlug, setEditSlug] = useState("");
+  const [editDescription, setEditDescription] = useState<string | null>("");
+  const [editColor, setEditColor] = useState("indigo");
+  const [editIcon, setEditIcon] = useState("BookOpen");
   const [isPending, startTransition] = useTransition();
 
   const supabase = createClient();
@@ -101,20 +107,57 @@ export default function CategoriesPage() {
     }
   };
 
-const iconMap: Record<string, React.ReactNode> = {
-  Cpu: <Cpu className="w-5 h-5" />,
-  Coins: <Coins className="w-5 h-5" />,
-  GraduationCap: <GraduationCap className="w-5 h-5" />,
-  HelpCircle: <HelpCircle className="w-5 h-5" />,
-  BookOpen: <BookOpen className="w-5 h-5" />,
-  MessageCircle: <MessageCircle className="w-5 h-5" />,
-  Settings: <Settings className="w-5 h-5" />,
-  Star: <Star className="w-5 h-5" />,
-};
+  const handleStartEdit = (cat: Category) => {
+    setEditingId(cat.id);
+    setEditName(cat.name);
+    setEditSlug(cat.slug);
+    setEditDescription(cat.description || "");
+    setEditColor(cat.color || "indigo");
+    setEditIcon(cat.icon || "BookOpen");
+  };
 
-const getCategoryIcon = (iconName: string) => {
-  return iconMap[iconName] ?? <BookOpen className="w-5 h-5" />;
-};
+  const handleCancelEdit = () => {
+    setEditingId(null);
+    setEditName("");
+    setEditSlug("");
+    setEditDescription("");
+    setEditColor("indigo");
+    setEditIcon("BookOpen");
+  };
+
+  const handleSaveEdit = async (id: string) => {
+    const fd = new FormData();
+    fd.append("name", editName);
+    fd.append("slug", editSlug);
+    fd.append("description", editDescription || "");
+    fd.append("color", editColor);
+    fd.append("icon", editIcon);
+
+    startTransition(async () => {
+      const result = await updateCategory(id, fd);
+      if (result && result.error) {
+        alert("Update error: " + result.error);
+      } else {
+        handleCancelEdit();
+        loadCategories();
+      }
+    });
+  };
+
+  const iconMap: Record<string, React.ReactNode> = {
+    Cpu: <Cpu className="w-5 h-5" />,
+    Coins: <Coins className="w-5 h-5" />,
+    GraduationCap: <GraduationCap className="w-5 h-5" />,
+    HelpCircle: <HelpCircle className="w-5 h-5" />,
+    BookOpen: <BookOpen className="w-5 h-5" />,
+    MessageCircle: <MessageCircle className="w-5 h-5" />,
+    Settings: <Settings className="w-5 h-5" />,
+    Star: <Star className="w-5 h-5" />,
+  };
+
+  const getCategoryIcon = (iconName: string) => {
+    return iconMap[iconName] ?? <BookOpen className="w-5 h-5" />;
+  };
 
   const getCategoryColor = (colorName: string) => {
     switch (colorName) {
@@ -168,32 +211,114 @@ const getCategoryIcon = (iconName: string) => {
                   key={cat.id}
                   className="bg-card border border-zinc-200/60 dark:border-zinc-800/60 rounded-2xl p-5 flex flex-col justify-between hover:shadow-md transition-shadow relative group"
                 >
-                  <div className="space-y-3">
-                    <div className="flex items-center justify-between">
-                      <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold border ${getCategoryColor(cat.color)}`}>
-                        {getCategoryIcon(cat.icon)}
-                        {cat.name}
-                      </span>
-                      
-                      <button
-                        onClick={() => handleDelete(cat.id)}
-                        className="opacity-0 group-hover:opacity-100 p-1.5 rounded-lg text-zinc-400 hover:text-red-650 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-all cursor-pointer"
-                        title="Delete Category"
-                      >
-                        <Trash2 className="w-4 h-4" />
-                      </button>
+                  {editingId === cat.id ? (
+                    <div className="space-y-3">
+                      <div className="flex items-center justify-between">
+                        <input
+                          type="text"
+                          value={editName}
+                          onChange={(e) => setEditName(e.target.value)}
+                          className="px-3 py-2 rounded-xl border border-zinc-200 bg-background text-foreground text-sm w-2/3"
+                        />
+                        <div className="flex items-center gap-2">
+                          <button
+                            type="button"
+                            onClick={() => handleSaveEdit(cat.id)}
+                            className="px-3 py-2 rounded-lg bg-emerald-600 text-white text-sm font-semibold"
+                          >
+                            Save
+                          </button>
+                          <button
+                            type="button"
+                            onClick={handleCancelEdit}
+                            className="px-3 py-2 rounded-lg bg-zinc-100 dark:bg-zinc-800 text-sm"
+                          >
+                            Cancel
+                          </button>
+                        </div>
+                      </div>
+
+                      <div className="grid grid-cols-1 gap-2">
+                        <input
+                          type="text"
+                          value={editSlug}
+                          onChange={(e) => setEditSlug(e.target.value)}
+                          className="px-3 py-2 rounded-xl border border-zinc-200 bg-background text-foreground text-sm"
+                        />
+                        <textarea
+                          rows={2}
+                          value={editDescription || ""}
+                          onChange={(e) => setEditDescription(e.target.value)}
+                          className="px-3 py-2 rounded-xl border border-zinc-200 bg-background text-foreground text-sm"
+                        />
+
+                        <div className="flex items-center gap-2">
+                          {COLORS.map((col) => (
+                            <button
+                              key={col}
+                              type="button"
+                              onClick={() => setEditColor(col)}
+                              className={`w-6 h-6 rounded-full border ${col === "emerald" ? "bg-emerald-500" :
+                                  col === "amber" ? "bg-amber-500" :
+                                    col === "indigo" ? "bg-indigo-500" :
+                                      col === "violet" ? "bg-violet-500" :
+                                        col === "rose" ? "bg-rose-500" : "bg-blue-500"
+                                } ${editColor === col ? "ring-2 ring-primary ring-offset-2" : ""}`}
+                            />
+                          ))}
+
+                          {ICONS.map((ico) => (
+                            <button
+                              key={ico}
+                              type="button"
+                              onClick={() => setEditIcon(ico)}
+                              className={`p-2 rounded-xl border ${editIcon === ico ? "bg-indigo-600 text-white" : "bg-background text-zinc-500"}`}
+                            >
+                              {getCategoryIcon(ico)}
+                            </button>
+                          ))}
+                        </div>
+                      </div>
                     </div>
-                    
-                    <p className="text-xs font-semibold text-zinc-400 dark:text-zinc-500 uppercase tracking-wider">
-                      Slug: /{cat.slug}
-                    </p>
-                    
-                    {cat.description && (
-                      <p className="text-sm text-zinc-500 dark:text-zinc-400 line-clamp-3 leading-relaxed">
-                        {cat.description}
+                  ) : (
+                    <div className="space-y-3">
+                      <div className="flex items-center justify-between">
+                        <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold border ${getCategoryColor(cat.color)}`}>
+                          {getCategoryIcon(cat.icon)}
+                          {cat.name}
+                        </span>
+
+                        <div className="flex items-center gap-2 opacity-0 group-hover:opacity-100">
+                          <button
+                            type="button"
+                            onClick={() => handleStartEdit(cat)}
+                            className="p-1.5 rounded-lg text-zinc-400 hover:text-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-all"
+                            title="Edit Category"
+                          >
+                            <Settings className="w-4 h-4" />
+                          </button>
+
+                          <button
+                            onClick={() => handleDelete(cat.id)}
+                            className="p-1.5 rounded-lg text-zinc-400 hover:text-red-650 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-all cursor-pointer"
+                            title="Delete Category"
+                          >
+                            <Trash2 className="w-4 h-4" />
+                          </button>
+                        </div>
+                      </div>
+
+                      <p className="text-xs font-semibold text-zinc-400 dark:text-zinc-500 uppercase tracking-wider">
+                        Slug: /{cat.slug}
                       </p>
-                    )}
-                  </div>
+
+                      {cat.description && (
+                        <p className="text-sm text-zinc-500 dark:text-zinc-400 line-clamp-3 leading-relaxed">
+                          {cat.description}
+                        </p>
+                      )}
+                    </div>
+                  )}
                 </div>
               ))}
             </div>
@@ -269,13 +394,12 @@ const getCategoryIcon = (iconName: string) => {
                     key={col}
                     type="button"
                     onClick={() => setActiveColor(col)}
-                    className={`w-6 h-6 rounded-full border border-zinc-200 dark:border-zinc-800 cursor-pointer flex items-center justify-center transition-all ${
-                      col === "emerald" ? "bg-emerald-500" :
-                      col === "amber" ? "bg-amber-500" :
-                      col === "indigo" ? "bg-indigo-500" :
-                      col === "violet" ? "bg-violet-500" :
-                      col === "rose" ? "bg-rose-500" : "bg-blue-500"
-                    } ${activeColor === col ? "ring-2 ring-primary ring-offset-2 scale-110" : ""}`}
+                    className={`w-6 h-6 rounded-full border border-zinc-200 dark:border-zinc-800 cursor-pointer flex items-center justify-center transition-all ${col === "emerald" ? "bg-emerald-500" :
+                        col === "amber" ? "bg-amber-500" :
+                          col === "indigo" ? "bg-indigo-500" :
+                            col === "violet" ? "bg-violet-500" :
+                              col === "rose" ? "bg-rose-500" : "bg-blue-500"
+                      } ${activeColor === col ? "ring-2 ring-primary ring-offset-2 scale-110" : ""}`}
                   >
                     {activeColor === col && <Check className="w-3.5 h-3.5 text-white" />}
                   </button>
@@ -294,11 +418,10 @@ const getCategoryIcon = (iconName: string) => {
                     key={ico}
                     type="button"
                     onClick={() => setActiveIcon(ico)}
-                    className={`p-2 rounded-xl border cursor-pointer transition-all ${
-                      activeIcon === ico
+                    className={`p-2 rounded-xl border cursor-pointer transition-all ${activeIcon === ico
                         ? "bg-indigo-600 text-white border-transparent shadowScale"
                         : "bg-background text-zinc-500 border-zinc-200 hover:border-zinc-300 dark:border-zinc-800 dark:hover:border-zinc-700"
-                    }`}
+                      }`}
                   >
                     {getCategoryIcon(ico)}
                   </button>

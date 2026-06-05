@@ -40,7 +40,8 @@ export const metadata: Metadata = {
 
 async function getCategories() {
   try {
-    const supabase = await createClient();
+    // categories are public and don't require cookies/auth during static prerender
+    const supabase = await createClient({ useCookies: false });
     const { data } = await supabase
       .from("categories")
       .select("*")

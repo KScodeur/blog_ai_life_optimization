@@ -48,3 +48,34 @@ export async function deleteCategory(id: string) {
   revalidatePath("/admin/categories");
   return { success: true };
 }
+
+export async function updateCategory(id: string, formData: FormData) {
+  if (!id) return { error: "Category ID is required" };
+
+  const name = formData.get("name") as string;
+  const slug = formData.get("slug") as string;
+  const description = formData.get("description") as string;
+  const color = formData.get("color") as string;
+  const icon = formData.get("icon") as string;
+
+  const supabase = await createClient();
+
+  const { error } = await supabase
+    .from("categories")
+    .update({
+      name,
+      slug: slug ? slug.toLowerCase().replace(/\s+/g, "-") : undefined,
+      description,
+      color: color || "indigo",
+      icon: icon || "BookOpen",
+    })
+    .eq("id", id);
+
+  if (error) {
+    return { error: error.message };
+  }
+
+  revalidatePath("/", "layout");
+  revalidatePath("/admin/categories");
+  return { success: true };
+}
