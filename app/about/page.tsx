@@ -42,13 +42,13 @@ async function getData() {
 const getCategoryColor = (colorName: string) => {
   switch (colorName) {
     case "emerald":
-      return "bg-emerald-50 text-emerald-700 dark:bg-emerald-950/30 dark:text-emerald-400 border-emerald-200/50 dark:border-emerald-900/30";
+      return "bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800";
     case "amber":
-      return "bg-amber-50 text-amber-700 dark:bg-amber-950/30 dark:text-amber-400 border-amber-200/50 dark:border-amber-900/30";
+      return "bg-amber-50 text-amber-700 dark:bg-amber-950 dark:text-amber-300 border-amber-200 dark:border-amber-800";
     case "indigo":
-      return "bg-indigo-50 text-indigo-700 dark:bg-indigo-950/30 dark:text-indigo-400 border-indigo-200/50 dark:border-indigo-900/30";
+      return "bg-indigo-50 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300 border-indigo-200 dark:border-indigo-800";
     default:
-      return "bg-zinc-50 text-zinc-700 dark:bg-zinc-800/30 dark:text-zinc-400 border-zinc-200/50 dark:border-zinc-700/30";
+      return "bg-zinc-50 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-200 border-zinc-200 dark:border-zinc-700";
   }
 };
 
@@ -99,7 +99,7 @@ export default async function AboutPage() {
             <span>Notre mission</span>
           </div>
 
-          <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight leading-none bg-gradient-to-r from-zinc-900 via-zinc-800 to-zinc-650 dark:from-zinc-50 dark:via-zinc-150 dark:to-zinc-300 bg-clip-text text-transparent">
+          <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight leading-none text-zinc-900 dark:text-white">
             Réinventer la vie quotidienne.<br className="hidden sm:inline" /> Propulsé par l'intelligence.
           </h1>
 
@@ -122,7 +122,7 @@ export default async function AboutPage() {
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 pt-4">
           {pillars.map((p: any, idx: number) => (
-            <div key={p.id || idx} className="flex flex-col p-6 rounded-2xl bg-card border border-zinc-200/60 dark:border-zinc-800/60 space-y-4 hover:shadow-lg transition-shadow">
+            <div key={p.id || idx} className="flex flex-col p-6 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 space-y-4 hover:shadow-lg transition-shadow">
               <div className={`p-3 rounded-xl ${getCategoryColor(p.color)} w-fit`}>
                 {getCategoryIcon(p.icon)}
               </div>
@@ -133,7 +133,7 @@ export default async function AboutPage() {
         </div>
 
         {/* Philosophy */}
-        <div className="bg-card border border-zinc-200/50 dark:border-zinc-800/60 rounded-3xl p-8 max-w-3xl mx-auto space-y-4 text-center mt-12">
+        <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 rounded-3xl p-8 max-w-3xl mx-auto space-y-4 text-center mt-12">
           <h3 className="text-xl font-bold text-zinc-900 dark:text-zinc-50">
             Notre philosophie : une science pratique et exécutable
           </h3>

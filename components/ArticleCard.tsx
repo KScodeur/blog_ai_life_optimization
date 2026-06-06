@@ -32,13 +32,13 @@ export default function ArticleCard({ post, priority = false }: ArticleCardProps
   const getCategoryColor = (colorName: string) => {
     switch (colorName) {
       case "emerald":
-        return "bg-emerald-50 text-emerald-700 dark:bg-emerald-950/30 dark:text-emerald-400 border-emerald-200/50 dark:border-emerald-900/30";
+        return "bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800";
       case "amber":
-        return "bg-amber-50 text-amber-700 dark:bg-amber-950/30 dark:text-amber-400 border-amber-200/50 dark:border-amber-900/30";
+        return "bg-amber-50 text-amber-700 dark:bg-amber-950 dark:text-amber-300 border-amber-200 dark:border-amber-800";
       case "indigo":
-        return "bg-indigo-50 text-indigo-700 dark:bg-indigo-950/30 dark:text-indigo-400 border-indigo-200/50 dark:border-indigo-900/30";
+        return "bg-indigo-50 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300 border-indigo-200 dark:border-indigo-800";
       default:
-        return "bg-zinc-50 text-zinc-700 dark:bg-zinc-800/30 dark:text-zinc-400 border-zinc-200/50 dark:border-zinc-700/30";
+        return "bg-zinc-50 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-200 border-zinc-200 dark:border-zinc-700";
     }
   };
 
@@ -58,7 +58,7 @@ export default function ArticleCard({ post, priority = false }: ArticleCardProps
   const publishDate = post.published_at || post.scheduled_at;
 
   return (
-    <article className="group flex flex-col overflow-hidden rounded-2xl bg-card border border-zinc-200/60 dark:border-zinc-800/60 transition-all hover:-translate-y-1 hover:shadow-xl hover:border-zinc-300 dark:hover:border-zinc-700">
+    <article className="group flex flex-col overflow-hidden rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 transition-all hover:-translate-y-1 hover:shadow-xl hover:border-zinc-300 dark:hover:border-zinc-600">
       {/* Featured Image */}
       <Link href={`/blog/${post.slug}`} className="relative aspect-video w-full overflow-hidden bg-zinc-100 dark:bg-zinc-900">
         {post.featured_image ? (

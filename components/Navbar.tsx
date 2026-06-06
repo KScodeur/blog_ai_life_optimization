@@ -39,7 +39,7 @@ export default function Navbar({ categories }: NavbarProps) {
     };
 
     return (
-        <header className="sticky top-0 z-50 w-full glass border-b border-zinc-200/50 dark:border-zinc-800/50">
+        <header className="sticky top-0 z-50 w-full glass border-b border-zinc-200 dark:border-zinc-700">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="flex items-center justify-between h-16">
                     {/* Logo */}
@@ -90,7 +90,7 @@ export default function Navbar({ categories }: NavbarProps) {
                     <div className="flex md:hidden">
                         <button
                             onClick={() => setIsOpen(!isOpen)}
-                            className="inline-flex items-center justify-center p-2 rounded-lg text-zinc-500 hover:text-zinc-900 hover:bg-zinc-100 dark:text-zinc-400 dark:hover:text-zinc-100 dark:hover:bg-zinc-850 focus:outline-none"
+                            className="inline-flex items-center justify-center p-2 rounded-lg text-zinc-500 hover:text-zinc-900 hover:bg-zinc-100 dark:text-zinc-400 dark:hover:text-white dark:hover:bg-zinc-800 focus:outline-none transition-colors"
                             aria-label="Toggle menu"
                         >
                             {isOpen ? <X className="h-6 h-6" /> : <Menu className="h-6 h-6" />}

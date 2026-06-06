@@ -265,29 +265,53 @@ function parseMarkdown(markdown: string): string {
   html = html.replace(/^\s*#\s+(.+)$/gm, "<h1>$1</h1>");
 
   // Lists (simplified)
-  let inUl = false;
+  // Improved list parsing: handle unordered and ordered lists, emit valid HTML
+  let inList = false;
+  let listType: "ul" | "ol" | null = null;
   const lines = html.split("\n");
+  const out: string[] = [];
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i];
-    if (line.match(/^\s*-\s+(.+)$/) || line.match(/^\s*\*\s+(.+)$/)) {
-      const content = line.replace(/^\s*[-\*]\s+/, "");
-      lines[i] = (inUl ? "" : "<ul className='list-disc pl-5 mb-4'>") + `<li>${content}</li>`;
-      inUl = true;
-    } else if (line.match(/^\s*\d+\.\s+(.+)$/)) {
-      const content = line.replace(/^\s*\d+\.\s+/, "");
-      lines[i] = (inUl ? "" : "<ol className='list-decimal pl-5 mb-4'>") + `<li>${content}</li>`;
-      inUl = true;
-    } else {
-      if (inUl) {
-        lines[i - 1] += "</ol>"; // close it
-        inUl = false;
+    const uMatch = line.match(/^\s*[-\*]\s+(.+)$/);
+    const oMatch = line.match(/^\s*(\d+)\.\s+(.+)$/);
+
+    if (uMatch) {
+      const content = uMatch[1];
+      if (!inList) {
+        out.push('<ul class="list-disc pl-5 mb-4">');
+        inList = true;
+        listType = "ul";
       }
+      out.push(`<li>${content}</li>`);
+      continue;
     }
+
+    if (oMatch) {
+      const content = oMatch[2];
+      if (!inList) {
+        out.push('<ol class="list-decimal pl-5 mb-4">');
+        inList = true;
+        listType = "ol";
+      }
+      out.push(`<li>${content}</li>`);
+      continue;
+    }
+
+    // If we reach here and were inside a list, close it
+    if (inList) {
+      out.push(listType === "ul" ? "</ul>" : "</ol>");
+      inList = false;
+      listType = null;
+    }
+
+    out.push(line);
   }
-  if (inUl) {
-    lines[lines.length - 1] += "</ul>";
+
+  if (inList) {
+    out.push(listType === "ul" ? "</ul>" : "</ol>");
   }
-  html = lines.join("\n");
+
+  html = out.join("\n");
 
   // Code blocks (pre/code)
   html = html.replace(/```([\s\S]*?)```/gm, (match, code) => {
@@ -334,13 +358,13 @@ export default async function BlogPostPage(props: BlogPostProps) {
   const getCategoryColor = (colorName: string) => {
     switch (colorName) {
       case "emerald":
-        return "bg-emerald-50 text-emerald-700 dark:bg-emerald-950/30 dark:text-emerald-400 border-emerald-250/30";
+        return "bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800";
       case "amber":
-        return "bg-amber-50 text-amber-700 dark:bg-amber-950/30 dark:text-amber-400 border-amber-250/30";
+        return "bg-amber-50 text-amber-700 dark:bg-amber-950 dark:text-amber-300 border-amber-200 dark:border-amber-800";
       case "indigo":
-        return "bg-indigo-50 text-indigo-700 dark:bg-indigo-950/30 dark:text-indigo-400 border-indigo-250/30";
+        return "bg-indigo-50 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300 border-indigo-200 dark:border-indigo-800";
       default:
-        return "bg-zinc-50 text-zinc-700 dark:bg-zinc-800/30 dark:text-zinc-400 border-zinc-250/30";
+        return "bg-zinc-50 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-200 border-zinc-200 dark:border-zinc-700";
     }
   };
 
@@ -396,7 +420,7 @@ export default async function BlogPostPage(props: BlogPostProps) {
       />
 
       {/* Reading progress bar */}
-      <div className="fixed top-16 left-0 right-0 h-1 bg-zinc-100 dark:bg-zinc-800 z-50">
+        <div className="fixed top-16 left-0 right-0 h-1 bg-zinc-200 dark:bg-zinc-700 z-50">
         <div
           id="reading-progress"
           className="h-full bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 w-0 transition-all duration-75"
@@ -432,7 +456,7 @@ export default async function BlogPostPage(props: BlogPostProps) {
             {post.title}
           </h1>
 
-          <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-b border-zinc-200/50 dark:border-zinc-800/40 pb-6 text-sm text-zinc-500 dark:text-zinc-400">
+          <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-b border-zinc-200 dark:border-zinc-700 pb-6 text-sm text-zinc-500 dark:text-zinc-400">
             <div className="flex items-center gap-6">
               <div className="flex items-center gap-1.5">
                 <Calendar className="w-4 h-4" />
@@ -450,7 +474,7 @@ export default async function BlogPostPage(props: BlogPostProps) {
 
         {/* Featured Image */}
         {post.featured_image && (
-          <div className="aspect-video w-full rounded-2xl overflow-hidden border border-zinc-200/50 dark:border-zinc-800/40 bg-zinc-100 dark:bg-zinc-900 relative">
+          <div className="aspect-video w-full rounded-2xl overflow-hidden border border-zinc-200 dark:border-zinc-700 bg-zinc-100 dark:bg-zinc-900 relative">
             <img
               src={post.featured_image}
               alt={post.title}

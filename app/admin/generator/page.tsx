@@ -4,15 +4,15 @@ import { useState, useEffect, useTransition } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { savePost } from "@/app/admin/posts/actions";
 import { useRouter } from "next/navigation";
-import { 
-  Sparkles, 
-  Loader2, 
-  AlertCircle, 
-  Check, 
-  HelpCircle, 
-  FileText, 
-  Calendar, 
-  Layers, 
+import {
+  Sparkles,
+  Loader2,
+  AlertCircle,
+  Check,
+  HelpCircle,
+  FileText,
+  Calendar,
+  Layers,
   ChevronRight,
   PenTool,
   Save,
@@ -66,7 +66,7 @@ export default function AIGeneratorPage() {
         window.location.href = "/admin/login";
         return;
       }
-      
+
       const { data: catData } = await supabase.from("categories").select("id, name");
       setCategories(catData || []);
       setLoading(false);
@@ -102,7 +102,7 @@ export default function AIGeneratorPage() {
       });
 
       const data = await response.json();
-      
+
       if (!response.ok) {
         throw new Error(data.error || "Échec de la génération de l'article");
       }
@@ -132,10 +132,10 @@ export default function AIGeneratorPage() {
         "money-making": "https://images.unsplash.com/photo-1559526324-4b87b5e36e44?q=80&w=800&auto=format&fit=crop",
         "learning-optimization": "https://images.unsplash.com/photo-1506784983877-45594efa4cbe?q=80&w=800&auto=format&fit=crop",
       };
-      
-      const catSlug = categories.find(c => c.id === categoryId)?.id === "1" ? "ai-productivity" : 
-                       categories.find(c => c.id === categoryId)?.id === "2" ? "money-making" : "learning-optimization";
-                       
+
+      const catSlug = categories.find(c => c.id === categoryId)?.id === "1" ? "ai-productivity" :
+        categories.find(c => c.id === categoryId)?.id === "2" ? "money-making" : "learning-optimization";
+
       formData.append("featured_image", unsplashThemes[catSlug] || "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=800&auto=format&fit=crop");
 
       const saveResult = await savePost(
@@ -188,14 +188,14 @@ export default function AIGeneratorPage() {
         <div className="lg:col-span-2 bg-card border border-zinc-200/60 dark:border-zinc-800/60 rounded-2xl p-6 shadow-sm h-max space-y-6">
           <h2 className="text-lg font-bold text-zinc-900 dark:text-zinc-50 flex items-center gap-2">
             <PenTool className="w-5 h-5 text-indigo-650" />
-             <span>Paramètres de génération</span>
+            <span>Paramètres de génération</span>
           </h2>
 
           <form onSubmit={handleGenerate} className="space-y-4">
             {/* Topic Prompt */}
             <div className="space-y-1.5">
               <label htmlFor="prompt" className="text-xs font-bold uppercase tracking-wider text-zinc-450 dark:text-zinc-400">
-                 Sujet principal / Plan
+                Sujet principal / Plan
               </label>
               <textarea
                 id="prompt"
@@ -211,7 +211,7 @@ export default function AIGeneratorPage() {
             {/* Mots-clés */}
             <div className="space-y-1.5">
               <label htmlFor="keywords" className="text-xs font-bold uppercase tracking-wider text-zinc-450 dark:text-zinc-400">
-                 Mots-clés cibles (séparés par des virgules)
+                Mots-clés cibles (séparés par des virgules)
               </label>
               <input
                 type="text"
@@ -248,7 +248,7 @@ export default function AIGeneratorPage() {
               {/* Word Count */}
               <div className="space-y-1.5">
                 <label htmlFor="wordCount" className="text-xs font-bold uppercase tracking-wider text-zinc-450 dark:text-zinc-400">
-                   Longueur cible
+                  Longueur cible
                 </label>
                 <select
                   id="wordCount"
@@ -267,7 +267,7 @@ export default function AIGeneratorPage() {
               {/* Model */}
               <div className="space-y-1.5">
                 <label htmlFor="model" className="text-xs font-bold uppercase tracking-wider text-zinc-450 dark:text-zinc-400">
-                   Moteur LLM
+                  Moteur LLM
                 </label>
                 <select
                   id="model"
@@ -283,7 +283,7 @@ export default function AIGeneratorPage() {
               {/* Tone */}
               <div className="space-y-1.5">
                 <label htmlFor="tone" className="text-xs font-bold uppercase tracking-wider text-zinc-450 dark:text-zinc-400">
-                   Ton d'écriture
+                  Ton d'écriture
                 </label>
                 <select
                   id="tone"
@@ -308,140 +308,137 @@ export default function AIGeneratorPage() {
               {generating ? (
                 <>
                   <Loader2 className="w-4 h-4 animate-spin" />
-                    <span>L'IA génère l'article (20–30s)...</span>
+                  <span>L'IA génère l'article (20–30s)...</span>
                 </>
               ) : (
                 <>
                   <Sparkles className="w-4 h-4 text-white" />
-                    <span>Générer l'article</span>
+                  <span>Générer l'article</span>
                 </>
               )}
             </button>
+
           </form>
-        </div>
-
-        {/* Results Panel (3 cols) */}
-        <div className="lg:col-span-3 bg-card border border-zinc-200/60 dark:border-zinc-800/60 rounded-2xl p-6 shadow-sm min-h-[450px] flex flex-col justify-between">
-          {!result && !generating && (
-            <div className="flex-1 flex flex-col items-center justify-center text-center text-zinc-400 p-8 space-y-4">
-              <Sparkles className="w-12 h-12 text-zinc-300 dark:text-zinc-650 stroke-[1.2] animate-pulse" />
-              <div>
-                <h3 className="font-bold text-zinc-700 dark:text-zinc-300">Aire de jeu IA prête</h3>
-                <p className="text-xs max-w-sm mx-auto mt-1 leading-relaxed">
-                  Fournissez des mots-clés et des plans à gauche, puis laissez la plateforme générer un article formaté.
-                </p>
-              </div>
-            </div>
-          )}
-
-          {generating && (
-            <div className="flex-1 flex flex-col items-center justify-center text-center text-zinc-400 p-8 space-y-4">
-              <Loader2 className="w-10 h-10 text-primary animate-spin" />
-              <div>
-                <h3 className="font-bold text-zinc-700 dark:text-zinc-300">Génération du plan en cours...</h3>
-                <p className="text-xs max-w-xs mx-auto mt-1 leading-relaxed">
-                  L'IA structure les titres, intègre les mots-clés et génère le schéma FAQ en JSON.
-                </p>
-              </div>
-            </div>
-          )}
-
-          {result && (
-            <div className="space-y-6 flex-1 flex flex-col justify-between animate-fade-in">
-              {/* Output review */}
-              <div className="space-y-5 flex-1">
-                {/* Meta details */}
-                <div className="p-4 bg-zinc-50 dark:bg-zinc-900/40 border border-zinc-200/50 dark:border-zinc-800/60 rounded-2xl space-y-2.5 text-xs">
-                  <div className="flex items-center justify-between">
-                    <span className="font-bold text-zinc-400 uppercase tracking-wider">Titre SEO</span>
-                    <span className="font-semibold text-emerald-650">Optimisé</span>
-                  </div>
-                  <p className="font-bold text-sm text-zinc-800 dark:text-zinc-150">{result.title}</p>
-                  
-                  <div className="flex items-center justify-between pt-2 border-t border-zinc-200/50 dark:border-zinc-800/40">
-                    <span className="font-bold text-zinc-400 uppercase tracking-wider">Méta description</span>
-                    <span className="font-semibold text-zinc-500">{result.meta_description.length} caractères</span>
-                  </div>
-                  <p className="text-zinc-500 dark:text-zinc-400 leading-relaxed">{result.meta_description}</p>
-                  
-                  <div className="flex items-center gap-4 pt-2 border-t border-zinc-200/50 dark:border-zinc-800/40">
-                    <div>
-                      <span className="font-bold text-zinc-400 uppercase tracking-wider mr-1.5">Slug :</span>
-                      <code className="bg-zinc-100 dark:bg-zinc-800 px-1 py-0.5 rounded text-zinc-600 dark:text-zinc-300">/{result.slug}</code>
-                    </div>
-                    <div>
-                      <span className="font-bold text-zinc-400 uppercase tracking-wider mr-1.5">Mots-clés :</span>
-                      <span className="text-zinc-500">{result.seo_keywords.join(", ")}</span>
-                    </div>
-                  </div>
+            {!result && !generating && (
+              <div className="flex-1 flex flex-col items-center justify-center text-center text-zinc-400 p-8 space-y-4">
+                <Sparkles className="w-12 h-12 text-zinc-300 dark:text-zinc-650 stroke-[1.2] animate-pulse" />
+                <div>
+                  <h3 className="font-bold text-zinc-700 dark:text-zinc-300">Aire de jeu IA prête</h3>
+                  <p className="text-xs max-w-sm mx-auto mt-1 leading-relaxed">
+                    Fournissez des mots-clés et des plans à gauche, puis laissez la plateforme générer un article formaté.
+                  </p>
                 </div>
+              </div>
+            )}
 
-                {/* Body Text */}
-                <div className="border border-zinc-150 dark:border-zinc-850 rounded-2xl p-5 max-h-[350px] overflow-y-auto bg-zinc-50/20 dark:bg-zinc-900/5 blog-prose text-sm leading-relaxed">
-                  <h2 className="text-lg font-bold border-b pb-1 mb-3">Plan généré</h2>
-                  <div
-                    dangerouslySetInnerHTML={{
-                      __html: result.content
-                        .replace(/## (.*)/g, "<h3 class='text-base font-extrabold text-zinc-900 dark:text-zinc-100 mt-4 mb-1.5'>$1</h3>")
-                        .replace(/\*\*(.*)\*\*/g, "<strong>$1</strong>")
-                        .replace(/^\s*-\s+(.*)/gm, "<li class='list-disc ml-4'>$1</li>")
-                        .replace(/^\s*&gt;\s+(.*)/gm, "<blockquote class='border-l-4 border-indigo-500 pl-3 italic text-zinc-500 my-2'>$1</blockquote>")
-                        .split("\n\n")
-                        .map(p => {
-                          if (p.includes("<h") || p.includes("<li") || p.includes("<bl")) return p;
-                          return `<p class='mb-2.5'>${p}</p>`;
-                        })
-                        .join("")
-                    }}
-                  />
+            {generating && (
+              <div className="flex-1 flex flex-col items-center justify-center text-center text-zinc-400 p-8 space-y-4">
+                <Loader2 className="w-10 h-10 text-primary animate-spin" />
+                <div>
+                  <h3 className="font-bold text-zinc-700 dark:text-zinc-300">Génération du plan en cours...</h3>
+                  <p className="text-xs max-w-xs mx-auto mt-1 leading-relaxed">
+                    L'IA structure les titres, intègre les mots-clés et génère le schéma FAQ en JSON.
+                  </p>
                 </div>
+              </div>
+            )}
 
-                {/* FAQs */}
-                {result.faq && result.faq.length > 0 && (
-                  <div className="space-y-2 border-t border-zinc-200/50 dark:border-zinc-800/40 pt-4">
-                    <span className="text-xs font-bold uppercase tracking-wider text-zinc-450 dark:text-zinc-400 flex items-center gap-1">
-                      <HelpCircle className="w-4 h-4 text-zinc-400" />
-                      <span>FAQ générées</span>
-                    </span>
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1">
-                      {result.faq.map((f, i) => (
-                        <div key={i} className="p-3 bg-zinc-50 dark:bg-zinc-900/40 rounded-xl border border-zinc-200/50 dark:border-zinc-800/40 space-y-1">
-                          <p className="text-xs font-bold text-zinc-800 dark:text-zinc-200">{f.question}</p>
-                          <p className="text-[11px] text-zinc-500 leading-normal">{f.answer}</p>
-                        </div>
-                      ))}
+            {result && (
+              <div className="space-y-6 flex-1 flex flex-col justify-between animate-fade-in">
+                {/* Output review */}
+                <div className="space-y-5 flex-1">
+                  {/* Meta details */}
+                  <div className="p-4 bg-zinc-50 dark:bg-zinc-900/40 border border-zinc-200/50 dark:border-zinc-800/60 rounded-2xl space-y-2.5 text-xs">
+                    <div className="flex items-center justify-between">
+                      <span className="font-bold text-zinc-400 uppercase tracking-wider">Titre SEO</span>
+                      <span className="font-semibold text-emerald-650">Optimisé</span>
+                    </div>
+                    <p className="font-bold text-sm text-zinc-800 dark:text-zinc-150">{result.title}</p>
+
+                    <div className="flex items-center justify-between pt-2 border-t border-zinc-200/50 dark:border-zinc-800/40">
+                      <span className="font-bold text-zinc-400 uppercase tracking-wider">Méta description</span>
+                      <span className="font-semibold text-zinc-500">{result.meta_description.length} caractères</span>
+                    </div>
+                    <p className="text-zinc-500 dark:text-zinc-400 leading-relaxed">{result.meta_description}</p>
+
+                    <div className="flex items-center gap-4 pt-2 border-t border-zinc-200/50 dark:border-zinc-800/40">
+                      <div>
+                        <span className="font-bold text-zinc-400 uppercase tracking-wider mr-1.5">Slug :</span>
+                        <code className="bg-zinc-100 dark:bg-zinc-800 px-1 py-0.5 rounded text-zinc-600 dark:text-zinc-300">/{result.slug}</code>
+                      </div>
+                      <div>
+                        <span className="font-bold text-zinc-400 uppercase tracking-wider mr-1.5">Mots-clés :</span>
+                        <span className="text-zinc-500">{result.seo_keywords.join(", ")}</span>
+                      </div>
                     </div>
                   </div>
-                )}
-              </div>
 
-              {/* Actions */}
-              <div className="flex items-center justify-end gap-3 border-t border-zinc-200/50 dark:border-zinc-800/40 pt-4 mt-6">
-                <button
-                  type="button"
-                  disabled={isSaving}
-                  onClick={() => handleSaveDraft("draft")}
-                  className="px-4 py-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-50 dark:hover:bg-zinc-800/40 text-xs font-semibold shadow-sm transition-all flex items-center gap-1.5 cursor-pointer"
-                >
-                  <Save className="w-3.5 h-3.5" />
-                  <span>Enregistrer comme brouillon</span>
-                </button>
-                <button
-                  type="button"
-                  disabled={isSaving}
-                  onClick={() => handleSaveDraft("published")}
-                  className="px-4 py-2.5 rounded-xl bg-zinc-900 text-white dark:bg-white dark:text-zinc-950 hover:bg-zinc-850 dark:hover:bg-zinc-100 text-xs font-semibold shadow transition-all flex items-center gap-1.5 cursor-pointer"
-                >
-                  {isSaving ? (
-                    <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                  ) : (
-                    <Sparkles className="w-3.5 h-3.5" />
+                  {/* Body Text */}
+                  <div className="border border-zinc-150 dark:border-zinc-850 rounded-2xl p-5 max-h-[350px] overflow-y-auto bg-zinc-50/20 dark:bg-zinc-900/5 blog-prose text-sm leading-relaxed">
+                    <h2 className="text-lg font-bold border-b pb-1 mb-3">Plan généré</h2>
+                    <div
+                      dangerouslySetInnerHTML={{
+                        __html: result.content
+                          .replace(/## (.*)/g, "<h3 class='text-base font-extrabold text-zinc-900 dark:text-zinc-100 mt-4 mb-1.5'>$1</h3>")
+                          .replace(/\*\*(.*)\*\*/g, "<strong>$1</strong>")
+                          .replace(/^\s*-\s+(.*)/gm, "<li class='list-disc ml-4'>$1</li>")
+                          .replace(/^\s*&gt;\s+(.*)/gm, "<blockquote class='border-l-4 border-indigo-500 pl-3 italic text-zinc-500 my-2'>$1</blockquote>")
+                          .split("\n\n")
+                          .map(p => {
+                            if (p.includes("<h") || p.includes("<li") || p.includes("<bl")) return p;
+                            return `<p class='mb-2.5'>${p}</p>`;
+                          })
+                          .join("")
+                      }}
+                    />
+                  </div>
+
+                  {/* FAQs */}
+                  {result.faq && result.faq.length > 0 && (
+                    <div className="space-y-2 border-t border-zinc-200/50 dark:border-zinc-800/40 pt-4">
+                      <span className="text-xs font-bold uppercase tracking-wider text-zinc-450 dark:text-zinc-400 flex items-center gap-1">
+                        <HelpCircle className="w-4 h-4 text-zinc-400" />
+                        <span>FAQ générées</span>
+                      </span>
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1">
+                        {result.faq.map((f, i) => (
+                          <div key={i} className="p-3 bg-zinc-50 dark:bg-zinc-900/40 rounded-xl border border-zinc-200/50 dark:border-zinc-800/40 space-y-1">
+                            <p className="text-xs font-bold text-zinc-800 dark:text-zinc-200">{f.question}</p>
+                            <p className="text-[11px] text-zinc-500 leading-normal">{f.answer}</p>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
                   )}
-                  <span>Publier immédiatement</span>
-                </button>
+                </div>
+
+                {/* Actions */}
+                <div className="flex items-center justify-end gap-3 border-t border-zinc-200/50 dark:border-zinc-800/40 pt-4 mt-6">
+                  <button
+                    type="button"
+                    disabled={isSaving}
+                    onClick={() => handleSaveDraft("draft")}
+                    className="px-4 py-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-50 dark:hover:bg-zinc-800/40 text-xs font-semibold shadow-sm transition-all flex items-center gap-1.5 cursor-pointer"
+                  >
+                    <Save className="w-3.5 h-3.5" />
+                    <span>Enregistrer comme brouillon</span>
+                  </button>
+                  <button
+                    type="button"
+                    disabled={isSaving}
+                    onClick={() => handleSaveDraft("published")}
+                    className="px-4 py-2.5 rounded-xl bg-zinc-900 text-white dark:bg-white dark:text-zinc-950 hover:bg-zinc-850 dark:hover:bg-zinc-100 text-xs font-semibold shadow transition-all flex items-center gap-1.5 cursor-pointer"
+                  >
+                    {isSaving ? (
+                      <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                    ) : (
+                      <Sparkles className="w-3.5 h-3.5" />
+                    )}
+                    <span>Publier immédiatement</span>
+                  </button>
+                </div>
               </div>
-            </div>
-          )}
+            )}
         </div>
       </div>
     </div>

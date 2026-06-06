@@ -157,7 +157,7 @@ export default async function Home(props: HomeProps) {
             <span>Nouveautés</span>
           </div>
 
-          <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight leading-none bg-gradient-to-r from-zinc-900 via-zinc-800 to-zinc-650 dark:from-zinc-50 dark:via-zinc-150 dark:to-zinc-300 bg-clip-text text-transparent">
+          <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight leading-none text-zinc-900 dark:text-white">
             {heroTitle.split(". ").map((part, index) => (
               <span key={index}>
                 {part}
@@ -254,7 +254,7 @@ export default async function Home(props: HomeProps) {
                 <h2 className="text-lg font-semibold text-zinc-400 tracking-wider uppercase">
                   En vedette
                 </h2>
-                <div className="grid grid-cols-1 lg:grid-cols-5 gap-8 bg-card border border-zinc-200/50 dark:border-zinc-800/60 rounded-3xl p-6 lg:p-8 hover:shadow-xl transition-all">
+                <div className="grid grid-cols-1 lg:grid-cols-5 gap-8 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 rounded-3xl p-6 lg:p-8 hover:shadow-xl transition-all">
                   {/* Large Image */}
                   <div className="lg:col-span-3 aspect-video relative rounded-2xl overflow-hidden bg-zinc-100 dark:bg-zinc-900">
                     <Link href={`/blog/${featuredPost.slug}`}>

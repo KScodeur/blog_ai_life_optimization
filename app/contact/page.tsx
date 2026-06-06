@@ -140,7 +140,7 @@ export default function ContactPage() {
           </div>
 
           <div className="md:col-span-2 space-y-8">
-            <div className="p-6 rounded-2xl bg-card border border-zinc-200/60 dark:border-zinc-800/60 space-y-4">
+            <div className="p-6 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 space-y-4">
               <h3 className="text-lg font-bold text-zinc-900 dark:text-zinc-50">Canaux</h3>
               <p className="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">
                 Contactez-nous par e-mail ou via nos réseaux sociaux.

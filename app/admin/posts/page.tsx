@@ -120,14 +120,14 @@ export default function PostsPage() {
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             placeholder="Rechercher un titre..."
-            className="w-full rounded-2xl border border-zinc-200 bg-background px-10 py-3 text-sm text-foreground outline-none transition focus:border-indigo-500"
+            className="w-full rounded-2xl border border-zinc-200 bg-background px-10 py-3 text-sm text-foreground outline-none transition focus:border-indigo-500 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100"
           />
         </div>
 
         <select
           value={statusFilter}
           onChange={(e) => setStatusFilter(e.target.value)}
-          className="rounded-2xl border border-zinc-200 bg-background px-4 py-3 text-sm text-foreground outline-none transition focus:border-indigo-500"
+          className="rounded-2xl border border-zinc-200 bg-background px-4 py-3 text-sm text-foreground outline-none transition focus:border-indigo-500 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100"
         >
           <option value="all">Tous les statuts</option>
           <option value="draft">Brouillon</option>
@@ -138,7 +138,7 @@ export default function PostsPage() {
         <select
           value={categoryFilter}
           onChange={(e) => setCategoryFilter(e.target.value)}
-          className="rounded-2xl border border-zinc-200 bg-background px-4 py-3 text-sm text-foreground outline-none transition focus:border-indigo-500"
+          className="rounded-2xl border border-zinc-200 bg-background px-4 py-3 text-sm text-foreground outline-none transition focus:border-indigo-500 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100"
         >
           <option value="all">Toutes les catégories</option>
           {categories.map((cat) => (
@@ -163,9 +163,9 @@ export default function PostsPage() {
           </p>
         </div>
       ) : (
-        <div className="overflow-hidden rounded-3xl border border-zinc-200 bg-card shadow-sm">
+        <div className="overflow-hidden rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-card shadow-sm">
           <table className="w-full border-collapse text-left text-sm">
-            <thead className="bg-zinc-100 text-zinc-600 uppercase tracking-[0.12em]">
+            <thead className="bg-zinc-900 text-white uppercase tracking-[0.12em]">
               <tr>
                 <th className="px-6 py-4">Titre</th>
                 <th className="px-6 py-4">Catégorie</th>
@@ -176,30 +176,30 @@ export default function PostsPage() {
             </thead>
             <tbody>
               {filteredPosts.map((post) => (
-                <tr key={post.id} className="border-t border-zinc-200 last:border-b-0">
+                <tr key={post.id} className="border-t border-zinc-200 dark:border-zinc-800 last:border-b-0">
                   <td className="px-6 py-4">
                     <div className="font-semibold text-zinc-900 dark:text-zinc-100">{post.title}</div>
-                    <div className="text-xs text-zinc-500">{post.slug}</div>
+                    <div className="text-xs text-zinc-500 dark:text-zinc-400">{post.slug}</div>
                   </td>
-                  <td className="px-6 py-4 text-zinc-600">{post.category?.name || "Aucune"}</td>
-                  <td className="px-6 py-4 text-zinc-600">{post.status}</td>
-                  <td className="px-6 py-4 text-zinc-600">{formatDate(post.created_at)}</td>
-                  <td className="px-6 py-4 space-x-2">
-                    <Link
-                      href={`/admin/posts/${post.id}/edit`}
-                      className="inline-flex items-center gap-2 rounded-xl bg-zinc-100 px-3 py-2 text-xs font-semibold text-zinc-700 hover:bg-zinc-200"
-                    >
-                      <Edit2 className="h-3.5 w-3.5" />
-                      Modifier
-                    </Link>
-                    <button
-                      type="button"
-                      onClick={() => handleDelete(post.id)}
-                      className="inline-flex items-center gap-2 rounded-xl bg-red-50 px-3 py-2 text-xs font-semibold text-red-700 hover:bg-red-100"
-                    >
-                      <Trash2 className="h-3.5 w-3.5" />
-                      Supprimer
-                    </button>
+                  <td className="px-6 py-4 text-zinc-600 dark:text-zinc-300">{post.category?.name || "Aucune"}</td>
+                  <td className="px-6 py-4 text-zinc-600 dark:text-zinc-300">{post.status}</td>
+                  <td className="px-6 py-4 text-zinc-600 dark:text-zinc-300">{formatDate(post.created_at)}</td>
+                  <td className="px-6 py-4">
+                    <div className="flex items-center gap-2 whitespace-nowrap">
+                      <Link
+                        href={`/admin/posts/${post.id}/edit`}
+                        className="inline-flex items-center gap-2 rounded-xl bg-zinc-100 dark:bg-zinc-800 px-3 py-2 text-xs font-semibold text-zinc-700 dark:text-zinc-100 hover:bg-zinc-200 dark:hover:bg-zinc-700"
+                      >
+                        <Edit2 className="h-3.5 w-3.5" />
+                      </Link>
+                      <button
+                        type="button"
+                        onClick={() => handleDelete(post.id)}
+                        className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-red-50 px-3 py-2 text-xs font-semibold text-red-700 hover:bg-red-100 dark:bg-red-950/20 dark:text-red-200 dark:hover:bg-red-900"
+                      >
+                        <Trash2 className="h-3.5 w-3.5" />
+                      </button>
+                    </div>
                   </td>
                 </tr>
               ))}

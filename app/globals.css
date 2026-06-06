@@ -74,7 +74,7 @@
   * {
     border-color: var(--border);
   }
-  
+
   body {
     background-color: var(--background);
     color: var(--foreground);
@@ -122,13 +122,25 @@
 
 /* Custom Animations */
 @keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
 }
 
 @keyframes slideUp {
-  from { transform: translateY(16px); opacity: 0; }
-  to { transform: translateY(0); opacity: 1; }
+  from {
+    transform: translateY(16px);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
 }
 
 .animate-fade-in {
@@ -145,7 +157,10 @@
   font-size: 1.125rem;
 }
 
-.blog-prose h1, .blog-prose h2, .blog-prose h3, .blog-prose h4 {
+.blog-prose h1,
+.blog-prose h2,
+.blog-prose h3,
+.blog-prose h4 {
   color: var(--foreground);
   font-weight: 700;
   letter-spacing: -0.025em;
@@ -153,9 +168,19 @@
   margin-bottom: 1rem;
 }
 
-.blog-prose h1 { font-size: 2.25rem; }
-.blog-prose h2 { font-size: 1.75rem; border-bottom: 1px solid var(--border); padding-bottom: 0.5rem; }
-.blog-prose h3 { font-size: 1.4rem; }
+.blog-prose h1 {
+  font-size: 2.25rem;
+}
+
+.blog-prose h2 {
+  font-size: 1.75rem;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.5rem;
+}
+
+.blog-prose h3 {
+  font-size: 1.4rem;
+}
 
 .blog-prose p {
   margin-bottom: 1.5rem;
@@ -166,13 +191,19 @@
   color: #d1d5db;
 }
 
-.blog-prose ul, .blog-prose ol {
+.blog-prose ul,
+.blog-prose ol {
   margin-bottom: 1.5rem;
   padding-left: 1.625rem;
 }
 
-.blog-prose ul { list-style-type: disc; }
-.blog-prose ol { list-style-type: decimal; }
+.blog-prose ul {
+  list-style-type: disc;
+}
+
+.blog-prose ol {
+  list-style-type: decimal;
+}
 
 .blog-prose li {
   margin-bottom: 0.5rem;
@@ -220,4 +251,74 @@
   border-radius: 0;
   font-size: inherit;
   color: inherit;
+}
+
+/* Accessibility: stronger default contrast on small screens (mobile)
+   Fixes cases where light/transparent text variants become hard to read
+   due to theme mixing or browser quirks on mobile. These rules only
+   increase contrast for narrow viewports to avoid changing desktop styles. */
+@media (max-width: 640px) {
+
+  .blog-prose,
+  .prose,
+  .blog-prose p,
+  .prose p,
+  .blog-prose li,
+  .prose li {
+    color: #374151 !important;
+    /* zinc-700 */
+  }
+
+  .blog-prose h1,
+  .blog-prose h2,
+  .blog-prose h3,
+  .blog-prose h4,
+  .prose h1,
+  .prose h2 {
+    color: #111827 !important;
+    /* zinc-900 */
+  }
+
+  /* Ensure blockquotes and small meta text remain readable */
+  .blog-prose blockquote,
+  .prose blockquote,
+  .text-zinc-500,
+  .text-zinc-550,
+  .text-zinc-600 {
+    color: #4b5563 !important;
+    /* zinc-600 */
+  }
+
+  /* Fallback for gradient/title treatments that use transparent text */
+  .bg-clip-text.text-transparent {
+    color: inherit !important;
+    -webkit-background-clip: text;
+    background-clip: text;
+  }
+
+  /* On mobile, remove fragile gradient clipping and force readable colors */
+  /* Some headings and logos use `bg-clip-text text-transparent` which can render
+     too-light on small devices — remove the gradient and apply a dark color. */
+  .bg-clip-text.text-transparent {
+    background: none !important;
+    color: #111827 !important;
+    /* zinc-900 */
+    -webkit-background-clip: initial !important;
+    background-clip: initial !important;
+  }
+
+  /* Override utility color classes that use low-opacity variants (eg `text-indigo-500/30`) */
+  .blog-prose [class*="/"],
+  .prose [class*="/"] {
+    color: #374151 !important;
+    /* zinc-700 */
+  }
+
+  /* Generic safety: any element inside prose using utility `text-` classes
+     should default to a readable color on mobile. This prevents faint/transparent
+     utility classes from making body text unreadable. */
+  .blog-prose [class*="text-"],
+  .prose [class*="text-"] {
+    color: #374151 !important;
+  }
 }

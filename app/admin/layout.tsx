@@ -108,7 +108,7 @@ export default async function AdminLayout({ children }: AdminLayoutProps) {
             <Link
               key={link.href}
               href={link.href}
-              className="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-semibold text-zinc-600 hover:text-zinc-900 hover:bg-zinc-50 dark:text-zinc-400 dark:hover:text-zinc-150 dark:hover:bg-zinc-800/40 transition-all"
+              className="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-semibold text-zinc-600 hover:text-zinc-900 hover:bg-zinc-50 dark:text-zinc-400 dark:hover:text-zinc-100 dark:hover:bg-zinc-800/60 transition-colors"
             >
               {link.icon}
               <span>{link.label}</span>
@@ -119,7 +119,7 @@ export default async function AdminLayout({ children }: AdminLayoutProps) {
 
           <Link
             href="/"
-            className="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-semibold text-zinc-650 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100 transition-colors"
+            className="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-semibold text-zinc-600 hover:text-zinc-900 hover:bg-zinc-50 dark:text-zinc-400 dark:hover:text-zinc-100 dark:hover:bg-zinc-800/60 transition-colors"
           >
             <Globe className="w-4 h-4" />
             <span>Visiter le site</span>

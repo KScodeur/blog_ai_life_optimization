@@ -41,12 +41,12 @@ export default function FAQ({ items }: FAQProps) {
           return (
             <div
               key={index}
-              className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-card overflow-hidden transition-colors"
+              className="rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 overflow-hidden transition-colors"
             >
               <button
                 type="button"
                 onClick={() => toggleIndex(index)}
-                className="w-full px-5 py-4 text-left flex items-center justify-between font-semibold text-zinc-900 dark:text-zinc-50 hover:bg-zinc-50 dark:hover:bg-zinc-800/30 transition-colors"
+                className="w-full px-5 py-4 text-left flex items-center justify-between font-semibold text-zinc-900 dark:text-zinc-100 bg-white dark:bg-zinc-900 hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-colors"
                 aria-expanded={isOpen}
               >
                 <span>{item.question}</span>
@@ -57,7 +57,7 @@ export default function FAQ({ items }: FAQProps) {
               </button>
 
               {isOpen && (
-                <div className="px-5 pb-4 text-sm leading-relaxed text-zinc-650 dark:text-zinc-400 animate-fade-in">
+                <div className="px-5 pb-4 text-sm leading-relaxed text-zinc-700 dark:text-zinc-300 animate-fade-in bg-white dark:bg-zinc-900">
                   <div className="pt-2 border-t border-zinc-100 dark:border-zinc-800/50">
                     {item.answer}
                   </div>
