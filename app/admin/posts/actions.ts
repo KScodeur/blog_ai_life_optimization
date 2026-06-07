@@ -47,14 +47,33 @@ export async function savePost(
 
   let scheduled_at = null;
   let published_at = null;
+  let existingPostStatus: string | null = null;
+
+  const supabase = await createClient();
+
+  if (postId) {
+    const { data: existingPost, error: existingError } = await supabase
+      .from("posts")
+      .select("status, published_at")
+      .eq("id", postId)
+      .maybeSingle();
+
+    if (existingError) {
+      return { error: existingError.message };
+    }
+
+    existingPostStatus = existingPost?.status || null;
+  }
 
   if (status === "scheduled" && scheduledAtStr) {
     scheduled_at = new Date(scheduledAtStr).toISOString();
-  } else if (status === "published") {
-    published_at = new Date().toISOString();
   }
 
-  const supabase = await createClient();
+  if (status === "published") {
+    if (!postId || existingPostStatus !== "published") {
+      published_at = new Date().toISOString();
+    }
+  }
 
   // Get current authenticated user to assign as author
   const { data: { user } } = await supabase.auth.getUser();
@@ -94,7 +113,7 @@ export async function savePost(
     updated_at: new Date().toISOString(),
   };
 
-  if (scheduled_at) payload.scheduled_at = scheduled_at;
+  payload.scheduled_at = scheduled_at;
   if (published_at) payload.published_at = published_at;
   if (author_id && !postId) payload.author_id = author_id;
 
