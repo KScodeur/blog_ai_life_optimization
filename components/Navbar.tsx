@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { Cpu, Coins, GraduationCap, Menu, X, BookOpen } from "lucide-react";
@@ -43,10 +44,22 @@ export default function Navbar({ categories }: NavbarProps) {
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="flex items-center justify-between h-16">
                     {/* Logo */}
-                    <div className="flex-shrink-0">
-                        <Link href="/" className="flex items-center gap-2 font-bold text-xl tracking-tight bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-500 bg-clip-text text-transparent">
-                            <Cpu className="w-6 h-6 text-indigo-600 dark:text-indigo-400 animate-pulse" />
-                            <span>Kernoly</span>
+                    <div className="flex-shrink-0 flex items-center h-16">
+                        <Link href="/" className="flex items-center gap-2">
+                            <Image
+                                src="/logo_light.png"
+                                alt="Kernoly"
+                                width={64}
+                                height={64}
+                                className="hidden dark:block h-full w-auto object-contain"
+                            />
+                            <Image
+                                src="/logo.png"
+                                alt="Kernoly"
+                                width={64}
+                                height={64}
+                                className="dark:hidden block h-full w-auto object-contain"
+                            />
                         </Link>
                     </div>
 

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { logout } from "./login/actions";
@@ -96,9 +97,22 @@ export default async function AdminLayout({ children }: AdminLayoutProps) {
       <aside className="w-64 border-r border-zinc-200/60 dark:border-zinc-800/60 bg-card flex flex-col fixed h-screen z-20">
         {/* Sidebar Header */}
         <div className="p-6 border-b border-zinc-200/50 dark:border-zinc-800/40">
-          <Link href="/" className="flex items-center gap-2 font-bold text-lg bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-500 bg-clip-text text-transparent">
-            <Cpu className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
-            <span>Kernoly Blog</span>
+          <Link href="/" className="flex items-center gap-2 font-bold text-lg">
+            <Image
+              src="/logo.png"
+              alt="Kernoly"
+              width={24}
+              height={24}
+              className="hidden dark:block"
+            />
+            <Image
+              src="/logo_light.png"
+              alt="Kernoly"
+              width={24}
+              height={24}
+              className="dark:hidden"
+            />
+            <span className="bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-500 bg-clip-text text-transparent">Kernoly Blog</span>
           </Link>
         </div>
 

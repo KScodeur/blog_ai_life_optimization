@@ -1,8 +1,7 @@
 "use client";
 
 import Link from "next/link";
-// Texte français en dur; `next-intl` ignoré ici
-import { Cpu } from "lucide-react";
+import Image from "next/image";
 
 export default function Footer() {
   // Traductions désactivées — textes en dur ci-dessous
@@ -12,9 +11,21 @@ export default function Footer() {
       <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8">
         {/* Info Column */}
         <div className="md:col-span-2 space-y-4">
-          <div className="flex items-center gap-2 font-bold text-lg bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-500 bg-clip-text text-transparent">
-            <Cpu className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
-            <span>Kernoly</span>
+          <div className="flex items-center gap-2 font-bold text-lg h-16">
+            <Image
+              src="/logo_light.png"
+              alt="Kernoly"
+              width={64}
+              height={64}
+              className="hidden dark:block h-full w-auto object-contain"
+            />
+            <Image
+              src="/logo.png"
+              alt="Kernoly"
+              width={64}
+              height={64}
+              className="dark:hidden block h-full w-auto object-contain"
+            />
           </div>
           <p className="text-sm text-zinc-500 dark:text-zinc-400 max-w-sm">
             Kernoly est un blog dédié à l'optimisation de la vie, aux routines pratiques et aux workflows assistés par IA.

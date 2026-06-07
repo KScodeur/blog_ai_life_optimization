@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useState, useTransition } from "react";
 import { login } from "./actions";
 import { Cpu, Lock, Mail, Loader2, AlertCircle } from "lucide-react";
@@ -30,8 +31,21 @@ export default function LoginPage() {
       <div className="max-w-md w-full relative z-10 space-y-8 animate-slide-up">
         {/* Logo and title */}
         <div className="text-center space-y-3">
-          <div className="inline-flex p-3.5 rounded-2xl bg-gradient-to-tr from-indigo-500 via-purple-500 to-pink-500 text-white shadow-lg">
-            <Cpu className="w-8 h-8" />
+          <div className="inline-flex items-center justify-center p-3.5 rounded-2xl bg-gradient-to-tr from-indigo-500 via-purple-500 to-pink-500">
+            <Image
+              src="/logo.png"
+              alt="Kernoly"
+              width={32}
+              height={32}
+              className="hidden dark:block h-8 w-auto object-contain"
+            />
+            <Image
+              src="/logo_light.png"
+              alt="Kernoly"
+              width={32}
+              height={32}
+              className="dark:hidden block h-8 w-auto object-contain"
+            />
           </div>
           <h1 className="text-3xl font-extrabold tracking-tight text-zinc-900 dark:text-zinc-50">
             Kernoly Blog
@@ -97,7 +111,7 @@ export default function LoginPage() {
               disabled={isPending}
               className="w-full py-3 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl text-sm font-semibold transition-all shadow shadow-indigo-600/35 flex items-center justify-center gap-2 disabled:opacity-75 disabled:cursor-not-allowed hover:scale-[1.01] active:scale-[0.99] mt-6"
             >
-                  {isPending ? (
+              {isPending ? (
                 <>
                   <Loader2 className="w-4 h-4 animate-spin" />
                   <span>Vérification en cours…</span>
