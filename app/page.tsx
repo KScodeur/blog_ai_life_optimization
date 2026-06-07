@@ -197,7 +197,7 @@ export default async function Home(props: HomeProps) {
             <Link
               href="/"
               className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors ${!activeCategory
-                ? "bg-indigo-650 text-white border-transparent"
+                ? "bg-indigo-600 text-white border-transparent"
                 : "bg-card text-zinc-600 border-zinc-200 hover:border-zinc-300 dark:text-zinc-400 dark:border-zinc-800 dark:hover:border-zinc-700"
                 }`}
             >
