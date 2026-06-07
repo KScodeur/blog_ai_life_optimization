@@ -31,25 +31,22 @@ export default function LoginPage() {
       <div className="max-w-md w-full relative z-10 space-y-8 animate-slide-up">
         {/* Logo and title */}
         <div className="text-center space-y-3">
-          <div className="inline-flex items-center justify-center p-3.5 rounded-2xl bg-gradient-to-tr from-indigo-500 via-purple-500 to-pink-500">
-            <Image
-              src="/logo.png"
-              alt="Kernoly"
-              width={32}
-              height={32}
-              className="hidden dark:block h-8 w-auto object-contain"
-            />
+          <div className="inline-flex items-center justify-center">
             <Image
               src="/logo_light.png"
               alt="Kernoly"
-              width={32}
-              height={32}
-              className="dark:hidden block h-8 w-auto object-contain"
+              width={150}
+              height={150}
+              className="hidden dark:block h-32 w-auto object-contain"
+            />
+            <Image
+              src="/logo.png"
+              alt="Kernoly"
+              width={150}
+              height={150}
+              className="dark:hidden block h-32 w-auto object-contain"
             />
           </div>
-          <h1 className="text-3xl font-extrabold tracking-tight text-zinc-900 dark:text-zinc-50">
-            Kernoly Blog
-          </h1>
           <p className="text-sm text-zinc-500 dark:text-zinc-400">
             Accédez au tableau de bord de génération IA et aux analyses
           </p>

@@ -99,14 +99,14 @@ export default async function AdminLayout({ children }: AdminLayoutProps) {
         <div className="p-6 border-b border-zinc-200/50 dark:border-zinc-800/40">
           <Link href="/" className="flex items-center gap-2 font-bold text-lg">
             <Image
-              src="/logo.png"
+              src="/logo_light.png"
               alt="Kernoly"
               width={24}
               height={24}
               className="hidden dark:block"
             />
             <Image
-              src="/logo_light.png"
+              src="/logo.png"
               alt="Kernoly"
               width={24}
               height={24}
