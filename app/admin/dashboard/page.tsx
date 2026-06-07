@@ -12,19 +12,6 @@ import {
   ArrowUpRight
 } from "lucide-react";
 
-// Mock analytics data if DB is empty
-const MOCK_STATS = {
-  totalViews: 1143,
-  uniqueVisitors: 814,
-  avgReadTimeMin: 4.8,
-  bounceRate: "24.5%",
-  viewsHistory: [142, 189, 134, 155, 212, 310, 289, 342, 312, 289, 412, 450],
-  topPosts: [
-    { title: "The Ultimate AI Workflow: Save 15 Hours Every Week", slug: "ultimate-ai-workflow-save-hours", views: 342, category: "Productivité IA" },
-    { title: "3 AI-Powered Side Hustles You Can Launch This Weekend", slug: "ai-side-hustles-launch-weekend", views: 512, category: "Génération de revenus" },
-    { title: "Ultralearning with LLMs: Master Economics in 30 Days", slug: "ultralearning-with-llms-30-days", views: 289, category: "Optimisation de l'apprentissage" },
-  ]
-};
 
 export default async function AdminDashboard() {
   const supabase = await createClient();
@@ -35,7 +22,14 @@ export default async function AdminDashboard() {
     redirect("/admin/login");
   }
 
-  let stats = MOCK_STATS;
+  let stats = {
+    totalViews: 0,
+    uniqueVisitors: 0,
+    avgReadTimeMin: 0,
+    bounceRate: "0%",
+    viewsHistory: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    topPosts: [] as Array<{ title: string; slug: string; views: number; category: string }>,
+  };
   let dbActive = false;
 
   try {
@@ -68,44 +62,42 @@ export default async function AdminDashboard() {
       ? Math.round((totalReadSeconds / 60 / uniqueVisitors) * 10) / 10
       : 0;
 
-    if (totalViews && totalViews > 0) {
-      dbActive = true;
+    dbActive = true;
 
-      // Calculate bounce rate (sessions with total views = 1 and 0 pings / total sessions)
-      // Since this is a simple dashboard, we can approximate bounce rate
-      const { data: sessionPings } = await supabase
-        .from("analytics_events")
-        .select("session_id, event_type");
+    // Calculate bounce rate (sessions with total views = 1 and 0 pings / total sessions)
+    // Since this is a simple dashboard, we can approximate bounce rate
+    const { data: sessionPings } = await supabase
+      .from("analytics_events")
+      .select("session_id, event_type");
 
-      const sessionMap: { [key: string]: boolean } = {};
-      sessionPings?.forEach(p => {
-        if (p.event_type === "ping") {
-          sessionMap[p.session_id] = true;
-        }
-      });
-      const totalSessions = new Set(sessionPings?.map(s => s.session_id)).size;
-      const activeSessions = Object.keys(sessionMap).length;
-      const bouncedSessions = totalSessions - activeSessions;
-      const bounceRate = totalSessions > 0
-        ? `${Math.round((bouncedSessions / totalSessions) * 1000) / 10}%`
-        : "0%";
+    const sessionMap: { [key: string]: boolean } = {};
+    sessionPings?.forEach(p => {
+      if (p.event_type === "ping") {
+        sessionMap[p.session_id] = true;
+      }
+    });
+    const totalSessions = new Set(sessionPings?.map(s => s.session_id)).size;
+    const activeSessions = Object.keys(sessionMap).length;
+    const bouncedSessions = totalSessions - activeSessions;
+    const bounceRate = totalSessions > 0
+      ? `${Math.round((bouncedSessions / totalSessions) * 1000) / 10}%`
+      : "0%";
 
-      stats = {
-        totalViews,
-        uniqueVisitors,
-        avgReadTimeMin,
-        bounceRate,
-        viewsHistory: [5, 12, 23, totalViews / 4, totalViews / 3, totalViews / 2, totalViews], // Simple interpolation
-        topPosts: (dbPosts || []).slice(0, 5).map(p => ({
-          title: p.title,
-          slug: p.slug,
-          views: p.views_count,
-          category: (Array.isArray(p.category) ? p.category[0]?.name : (p.category as any)?.name) || "Uncategorized"
-        }))
-      };
-    }
+    stats = {
+      totalViews,
+      uniqueVisitors,
+      avgReadTimeMin,
+      bounceRate,
+      viewsHistory: [5, 12, 23, totalViews / 4, totalViews / 3, totalViews / 2, totalViews],
+      topPosts: (dbPosts || []).slice(0, 5).map(p => ({
+        title: p.title,
+        slug: p.slug,
+        views: p.views_count,
+        category: (Array.isArray(p.category) ? p.category[0]?.name : (p.category as any)?.name) || "Uncategorized"
+      }))
+    };
   } catch (err) {
-    console.warn("Could not query DB analytics, using mocks:", err);
+    console.warn("Could not query DB analytics:", err);
   }
 
   // Generate SVG area chart points
@@ -167,7 +159,7 @@ export default async function AdminDashboard() {
         <div className="p-4 rounded-xl border border-dashed border-amber-250 bg-amber-50/50 text-amber-800 dark:bg-amber-950/20 dark:border-amber-900/40 dark:text-amber-300 flex items-center justify-between gap-4 text-sm">
           <div className="flex items-center gap-2">
             <Sparkles className="w-4 h-4 shrink-0" />
-            <span>Statistiques fictives affichées. Configurez vos clés Supabase dans `.env.local` et exécutez `supabase_schema.sql` pour activer les vraies statistiques.</span>
+            <span>Les analyses ne sont pas disponibles. Configurez vos clés Supabase dans `.env.local` et exécutez `supabase_schema.sql` pour activer les vraies statistiques.</span>
           </div>
         </div>
       )}

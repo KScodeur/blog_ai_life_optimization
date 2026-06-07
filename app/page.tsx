@@ -6,74 +6,6 @@ import ArticleCard from "@/components/ArticleCard";
 
 const heroTitle = "Guides pratiques pour optimiser votre vie. Techniques, routines et workflows IA.";
 
-// Fallback mock posts if DB is empty
-const MOCK_POSTS = [
-  {
-    id: "mock-1",
-    title: "The Ultimate AI Workflow: How to Reclaim 15 Hours Every Single Week",
-    slug: "ultimate-ai-workflow-save-hours",
-    meta_description: "Discover the step-by-step automation blueprint using ChatGPT and Zapier to automate email, meeting summaries, and report generation.",
-    content: "Content",
-    status: "published" as const,
-    scheduled_at: null,
-    published_at: new Date(Date.now() - 3600000 * 24).toISOString(),
-    category_id: "1",
-    featured_image: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=800&auto=format&fit=crop",
-    views_count: 342,
-    read_time_minutes: 6,
-    seo_keywords: ["AI productivity", "Zapier automation"],
-    faq: [],
-    category: {
-      name: "AI Productivity",
-      slug: "ai-productivity",
-      color: "emerald",
-      icon: "Cpu"
-    }
-  },
-  {
-    id: "mock-2",
-    title: "3 AI-Powered Side Hustles You Can Build and Launch This Weekend",
-    slug: "ai-side-hustles-launch-weekend",
-    meta_description: "No code, no budget, just AI. Learn how to launch a digital asset store, a newsletter agency, or localized voiceover service using AI tools.",
-    content: "Content",
-    status: "published" as const,
-    scheduled_at: null,
-    published_at: new Date(Date.now() - 3600000 * 48).toISOString(),
-    category_id: "2",
-    featured_image: "https://images.unsplash.com/photo-1559526324-4b87b5e36e44?q=80&w=800&auto=format&fit=crop",
-    views_count: 512,
-    read_time_minutes: 8,
-    seo_keywords: ["AI business", "side hustle"],
-    faq: [],
-    category: {
-      name: "Money-Making",
-      slug: "money-making",
-      color: "amber",
-      icon: "Coins"
-    }
-  },
-  {
-    id: "mock-3",
-    title: "Ultralearning avec les LLM : maîtriser l'économie avancée en 30 jours",
-    slug: "ultralearning-llm-economie-30-jours",
-    meta_description: "Un protocole d'optimisation utilisant l'ingénierie de prompt et le rappel actif pour assimiler des contenus complexes plus rapidement.",
-    content: "Content",
-    status: "published" as const,
-    scheduled_at: null,
-    published_at: new Date(Date.now() - 3600000 * 72).toISOString(),
-    category_id: "3",
-    featured_image: "https://images.unsplash.com/photo-1506784983877-45594efa4cbe?q=80&w=800&auto=format&fit=crop",
-    views_count: 289,
-    read_time_minutes: 10,
-    seo_keywords: ["apprentissage optimisé", "prompt engineering"],
-    faq: [],
-    category: {
-      name: "Apprentissage optimisé",
-      icon: "GraduationCap"
-    }
-  }
-];
-
 interface HomeProps {
   searchParams: Promise<{ q?: string; cat?: string }>;
 }
@@ -110,13 +42,9 @@ export default async function Home(props: HomeProps) {
       dbActive = true;
     }
   } catch (err) {
-    console.warn("Could not query database for homepage, running with fallbacks:", err);
+    console.warn("Could not query database for homepage:", err);
   }
 
-  // Fallback to mock data if DB is empty
-  if (posts.length === 0) {
-    posts = MOCK_POSTS;
-  }
   if (categories.length === 0) {
     categories = [
       { id: "1", name: "Productivité IA", slug: "ai-productivity", color: "emerald", icon: "Cpu" },

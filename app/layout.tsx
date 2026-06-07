@@ -31,11 +31,21 @@ export const metadata: Metadata = {
     description: "Découvrez des stratégies actionnables, des guides et des plans d’action pour utiliser l'intelligence artificielle afin d'optimiser votre vie, votre travail et vos finances.",
     type: "website",
     locale: "fr_FR",
+    siteName: "Kernoly Blog",
+    images: [
+      {
+        url: "/logo.png",
+        width: 1200,
+        height: 630,
+        alt: "Kernoly Blog"
+      }
+    ]
   },
   twitter: {
     card: "summary_large_image",
     title: "Kernoly Blog - Productivité IA, richesses et apprentissage optimisé",
     description: "Découvrez des stratégies actionnables, des guides et des plans d’action pour utiliser l'intelligence artificielle afin d'optimiser votre vie, votre travail et vos finances.",
+    images: ["/logo.png"]
   }
 };
 
