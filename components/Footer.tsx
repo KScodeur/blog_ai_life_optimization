@@ -11,19 +11,19 @@ export default function Footer() {
       <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8">
         {/* Info Column */}
         <div className="md:col-span-2 space-y-4">
-          <div className="flex items-center gap-2 font-bold text-lg h-16">
+          <div className="flex items-center gap-2 font-bold text-lg h-12">
             <Image
               src="/logo_light.png"
               alt="Kernoly"
-              width={64}
-              height={64}
+              width={120}
+              height={32}
               className="hidden dark:block h-full w-auto object-contain"
             />
             <Image
               src="/logo.png"
               alt="Kernoly"
-              width={64}
-              height={64}
+              width={120}
+              height={32}
               className="dark:hidden block h-full w-auto object-contain"
             />
           </div>

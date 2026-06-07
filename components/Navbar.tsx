@@ -44,21 +44,21 @@ export default function Navbar({ categories }: NavbarProps) {
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="flex items-center justify-between h-16">
                     {/* Logo */}
-                    <div className="flex-shrink-0 flex items-center h-16">
-                        <Link href="/" className="flex items-center gap-2">
+                    <div className="flex-shrink-0">
+                        <Link href="/" className="flex items-center">
                             <Image
                                 src="/logo_light.png"
                                 alt="Kernoly"
-                                width={64}
-                                height={64}
-                                className="hidden dark:block h-full w-auto object-contain"
+                                width={150}
+                                height={150}
+                                className="hidden dark:block"
                             />
                             <Image
                                 src="/logo.png"
                                 alt="Kernoly"
-                                width={64}
-                                height={64}
-                                className="dark:hidden block h-full w-auto object-contain"
+                                width={150}
+                                height={150}
+                                className="dark:hidden"
                             />
                         </Link>
                     </div>
