@@ -14,16 +14,39 @@ export default function ContactPage() {
     message: "",
   });
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
+  const [errorMessage, setErrorMessage] = useState("");
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setStatus("submitting");
+    setErrorMessage("");
 
-    // Simulate sending email
-    setTimeout(() => {
+    try {
+      // Appeler la route API de contact
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(formData),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        setStatus("error");
+        setErrorMessage(data.error || "Erreur lors de l'envoi du message");
+        return;
+      }
+
+      // Succès
       setStatus("success");
       setFormData({ name: "", email: "", subject: "", message: "" });
-    }, 1500);
+    } catch (error) {
+      setStatus("error");
+      setErrorMessage("Erreur réseau. Veuillez réessayer.");
+      console.error("Erreur:", error);
+    }
   };
 
   return (
@@ -62,6 +85,20 @@ export default function ContactPage() {
                   className="mt-2 text-xs font-bold text-indigo-650 dark:text-indigo-455 hover:underline cursor-pointer"
                 >
                   Envoyer un autre message
+                </button>
+              </div>
+            ) : status === "error" ? (
+              <div className="p-8 rounded-3xl bg-red-500/5 border border-red-500/20 text-center space-y-4 flex flex-col items-center">
+                <ShieldQuestion className="w-12 h-12 text-red-500" />
+                <h3 className="text-xl font-bold text-zinc-900 dark:text-zinc-50">Erreur</h3>
+                <p className="text-sm text-zinc-550 dark:text-zinc-400 leading-relaxed max-w-xs">
+                  {errorMessage}
+                </p>
+                <button
+                  onClick={() => setStatus("idle")}
+                  className="mt-2 text-xs font-bold text-indigo-650 dark:text-indigo-455 hover:underline cursor-pointer"
+                >
+                  Réessayer
                 </button>
               </div>
             ) : (

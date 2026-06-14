@@ -17,7 +17,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Kernoly Blog - Productivité IA, richesses et apprentissage optimisé",
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"), title: "Kernoly Blog - Productivité IA, richesses et apprentissage optimisé",
   description: "Découvrez des stratégies actionnables, des guides et des plans d’action pour utiliser l'intelligence artificielle afin d'optimiser votre vie, votre travail et vos finances.",
   keywords: ["Productivité IA", "Générer des revenus", "Apprentissage optimisé", "Flux de travail", "Automatisation"],
   authors: [{ name: "Équipe Kernoly Blog" }],

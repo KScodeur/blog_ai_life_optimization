@@ -31,7 +31,7 @@ export default function PrivacyPolicy() {
       </div>
 
       {/* Content Body */}
-      <div className="prose prose-zinc dark:prose-invert max-w-none space-y-8 text-zinc-600 dark:text-zinc-300 leading-relaxed">
+      <div className="max-w-4xl w-full px-4 sm:px-6 lg:px-8 py-16 prose prose-zinc dark:prose-invert space-y-8 text-zinc-600 dark:text-zinc-300 leading-relaxed">
         <section className="space-y-3">
           <h2 className="text-xl sm:text-2xl font-bold text-zinc-900 dark:text-zinc-50">
             1. Informations collectées

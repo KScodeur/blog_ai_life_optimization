@@ -27,6 +27,13 @@ export default async function AdminDashboard() {
     uniqueVisitors: 0,
     avgReadTimeMin: 0,
     bounceRate: "0%",
+    totalArticles: 0,
+    publishedArticles: 0,
+    draftArticles: 0,
+    scheduledArticles: 0,
+    totalCategories: 0,
+    categoryCounts: {} as Record<string, number>,
+    topCategories: [] as Array<{ name: string; count: number }>,
     viewsHistory: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
     topPosts: [] as Array<{ title: string; slug: string; views: number; category: string }>,
   };
@@ -34,15 +41,32 @@ export default async function AdminDashboard() {
 
   try {
     // Attempt to pull real statistics from the DB
-    // Query all published posts to get total views count
     const { data: dbPosts } = await supabase
       .from("posts")
-      .select("title, slug, views_count, category:categories(name)")
-      .eq("status", "published")
+      .select("title, slug, views_count, status, category:categories(name)")
       .order("views_count", { ascending: false });
 
-    // Calculate total views from all posts
-    const totalViews = dbPosts?.reduce((sum, p) => sum + (p.views_count || 0), 0) || 0;
+    const totalArticles = dbPosts?.length || 0;
+    const publishedArticles = dbPosts?.filter((p) => p.status === "published").length || 0;
+    const draftArticles = dbPosts?.filter((p) => p.status === "draft").length || 0;
+    const scheduledArticles = dbPosts?.filter((p) => p.status === "scheduled").length || 0;
+
+    const categoryCounts = dbPosts?.reduce((acc, p) => {
+      const rawCategory = Array.isArray(p.category) ? p.category[0]?.name : (p.category as any)?.name;
+      const categoryName = rawCategory || "Non catégorisé";
+      acc[categoryName] = (acc[categoryName] || 0) + 1;
+      return acc;
+    }, {} as Record<string, number>) || {};
+
+    const topCategories = Object.entries(categoryCounts)
+      .sort(([, a], [, b]) => b - a)
+      .slice(0, 5)
+      .map(([name, count]) => ({ name, count }));
+
+    // Calculate total views from published posts only
+    const totalViews = dbPosts
+      ?.filter((p) => p.status === "published")
+      .reduce((sum, p) => sum + (p.views_count || 0), 0) || 0;
 
     // Get unique visitors count
     const { data: uniqueData } = await supabase
@@ -88,13 +112,23 @@ export default async function AdminDashboard() {
       uniqueVisitors,
       avgReadTimeMin,
       bounceRate,
+      totalArticles,
+      publishedArticles,
+      draftArticles,
+      scheduledArticles,
+      totalCategories: Object.keys(categoryCounts).length,
+      categoryCounts,
+      topCategories,
       viewsHistory: [5, 12, 23, totalViews / 4, totalViews / 3, totalViews / 2, totalViews],
-      topPosts: (dbPosts || []).slice(0, 5).map(p => ({
-        title: p.title,
-        slug: p.slug,
-        views: p.views_count,
-        category: (Array.isArray(p.category) ? p.category[0]?.name : (p.category as any)?.name) || "Uncategorized"
-      }))
+      topPosts: (dbPosts || [])
+        .filter((p) => p.status === "published")
+        .slice(0, 5)
+        .map(p => ({
+          title: p.title,
+          slug: p.slug,
+          views: p.views_count,
+          category: (Array.isArray(p.category) ? p.category[0]?.name : (p.category as any)?.name) || "Non catégorisé"
+        }))
     };
   } catch (err) {
     console.warn("Could not query DB analytics:", err);
@@ -286,6 +320,64 @@ export default async function AdminDashboard() {
         </div>
       </div>
 
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+        <div className="bg-card border border-zinc-200/60 dark:border-zinc-800/60 rounded-2xl p-6 shadow-sm flex items-center gap-4">
+          <div className="p-3 rounded-xl bg-sky-50 text-sky-650 dark:bg-sky-950/30 dark:text-sky-400">
+            <FileText className="w-6 h-6" />
+          </div>
+          <div>
+            <p className="text-xs font-bold text-zinc-400 dark:text-zinc-500 uppercase tracking-wider">
+              Articles publiés
+            </p>
+            <p className="text-2xl font-extrabold text-zinc-900 dark:text-zinc-50 mt-1">
+              {stats.publishedArticles.toLocaleString()}
+            </p>
+          </div>
+        </div>
+
+        <div className="bg-card border border-zinc-200/60 dark:border-zinc-800/60 rounded-2xl p-6 shadow-sm flex items-center gap-4">
+          <div className="p-3 rounded-xl bg-amber-50 text-amber-650 dark:bg-amber-950/30 dark:text-amber-400">
+            <Clock className="w-6 h-6" />
+          </div>
+          <div>
+            <p className="text-xs font-bold text-zinc-400 dark:text-zinc-500 uppercase tracking-wider">
+              Brouillons
+            </p>
+            <p className="text-2xl font-extrabold text-zinc-900 dark:text-zinc-50 mt-1">
+              {stats.draftArticles.toLocaleString()}
+            </p>
+          </div>
+        </div>
+
+        <div className="bg-card border border-zinc-200/60 dark:border-zinc-800/60 rounded-2xl p-6 shadow-sm flex items-center gap-4">
+          <div className="p-3 rounded-xl bg-violet-50 text-violet-650 dark:bg-violet-950/30 dark:text-violet-400">
+            <Sparkles className="w-6 h-6" />
+          </div>
+          <div>
+            <p className="text-xs font-bold text-zinc-400 dark:text-zinc-500 uppercase tracking-wider">
+              Articles programmés
+            </p>
+            <p className="text-2xl font-extrabold text-zinc-900 dark:text-zinc-50 mt-1">
+              {stats.scheduledArticles.toLocaleString()}
+            </p>
+          </div>
+        </div>
+
+        <div className="bg-card border border-zinc-200/60 dark:border-zinc-800/60 rounded-2xl p-6 shadow-sm flex items-center gap-4">
+          <div className="p-3 rounded-xl bg-emerald-50 text-emerald-650 dark:bg-emerald-950/30 dark:text-emerald-400">
+            <Users className="w-6 h-6" />
+          </div>
+          <div>
+            <p className="text-xs font-bold text-zinc-400 dark:text-zinc-500 uppercase tracking-wider">
+              Catégories actives
+            </p>
+            <p className="text-2xl font-extrabold text-zinc-900 dark:text-zinc-50 mt-1">
+              {stats.totalCategories.toLocaleString()}
+            </p>
+          </div>
+        </div>
+      </div>
+
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         {/* Chart Column */}
         <div className="lg:col-span-2 bg-card border border-zinc-200/60 dark:border-zinc-800/60 rounded-2xl p-6 shadow-sm space-y-4">
@@ -346,36 +438,70 @@ export default async function AdminDashboard() {
 
         {/* Top Content List */}
         <div className="bg-card border border-zinc-200/60 dark:border-zinc-800/60 rounded-2xl p-6 shadow-sm space-y-6">
-          <h2 className="text-lg font-bold text-zinc-900 dark:text-zinc-50">
-            Meilleurs articles
-          </h2>
+          <div className="flex items-center justify-between gap-3">
+            <h2 className="text-lg font-bold text-zinc-900 dark:text-zinc-50">
+              Vue catégorie
+            </h2>
+            <span className="text-xs text-zinc-450 dark:text-zinc-500">
+              {stats.totalCategories} catégories actives
+            </span>
+          </div>
 
           <div className="space-y-4">
-            {stats.topPosts.map((post, idx) => (
-              <div
-                key={idx}
-                className="flex items-start justify-between gap-3 p-3.5 rounded-xl hover:bg-zinc-50 dark:hover:bg-zinc-800/35 transition-colors group"
-              >
-                <div className="space-y-1 overflow-hidden">
-                  <p className="text-xs font-semibold text-indigo-650 dark:text-indigo-400 uppercase tracking-wider">
-                    {post.category}
-                  </p>
-                  <Link
-                    href={`/blog/${post.slug}`}
-                    className="text-sm font-bold text-zinc-800 dark:text-zinc-200 group-hover:text-primary transition-colors line-clamp-1 flex items-center gap-1"
+            {stats.topCategories.length > 0 ? (
+              <ul className="grid grid-cols-1 gap-3">
+                {stats.topCategories.map((category) => (
+                  <li
+                    key={category.name}
+                    className="rounded-2xl border border-zinc-200/60 dark:border-zinc-800/60 bg-zinc-50/80 dark:bg-zinc-950/30 p-4"
                   >
-                    <span>{post.title}</span>
-                    <ArrowUpRight className="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 transition-opacity" />
-                  </Link>
+                    <div className="flex items-center justify-between gap-3">
+                      <p className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+                        {category.name}
+                      </p>
+                      <span className="text-xs text-zinc-500 dark:text-zinc-400">
+                        {category.count} article{category.count > 1 ? "s" : ""}
+                      </span>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="text-sm text-zinc-500 dark:text-zinc-400">Aucune catégorie d'articles disponible pour le moment.</p>
+            )}
+          </div>
+
+          <div className="border-t border-zinc-200/60 dark:border-zinc-800/60 pt-6">
+            <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-50 mb-3">
+              Meilleurs articles publiés
+            </h3>
+            <div className="space-y-4">
+              {stats.topPosts.map((post, idx) => (
+                <div
+                  key={idx}
+                  className="flex items-start justify-between gap-3 p-3.5 rounded-xl hover:bg-zinc-50 dark:hover:bg-zinc-800/35 transition-colors group"
+                >
+                  <div className="space-y-1 overflow-hidden">
+                    <p className="text-xs font-semibold text-indigo-650 dark:text-indigo-400 uppercase tracking-wider">
+                      {post.category}
+                    </p>
+                    <Link
+                      href={`/blog/${post.slug}`}
+                      className="text-sm font-bold text-zinc-800 dark:text-zinc-200 group-hover:text-primary transition-colors line-clamp-1 flex items-center gap-1"
+                    >
+                      <span>{post.title}</span>
+                      <ArrowUpRight className="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 transition-opacity" />
+                    </Link>
+                  </div>
+                  <div className="text-right">
+                    <p className="text-sm font-extrabold text-zinc-900 dark:text-zinc-100">
+                      {post.views}
+                    </p>
+                    <p className="text-xs text-zinc-400">vues</p>
+                  </div>
                 </div>
-                <div className="text-right">
-                  <p className="text-sm font-extrabold text-zinc-900 dark:text-zinc-100">
-                    {post.views}
-                  </p>
-                  <p className="text-xs text-zinc-400">vues</p>
-                </div>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
         </div>
       </div>
