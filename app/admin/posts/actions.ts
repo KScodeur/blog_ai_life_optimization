@@ -26,6 +26,10 @@ export async function savePost(
   faqJson: string, // JSON stringified FAQs array
   seoKeywordsStr: string // comma-separated keywords
 ) {
+  // Security: Log only in development to prevent sensitive data exposure in Vercel production logs
+  const isDev = process.env.NODE_ENV === 'development';
+  const logContext = isDev ? 'savePost' : undefined;
+  
   const title = formData.get("title") as string;
   const slugInput = formData.get("slug") as string;
   const metaDescription = formData.get("meta_description") as string;
@@ -139,7 +143,18 @@ export async function savePost(
   }
 
   if (resultError) {
+    // Log error details in development only
+    if (isDev) {
+      console.error(`[${logContext}] Error saving post:`, resultError.message);
+    } else {
+      console.error(`[Production] Post save failed - Check server logs for details`);
+    }
     return { error: resultError.message };
+  }
+  
+  // Log success in development only
+  if (isDev) {
+    console.log(`[${logContext}] Post saved successfully:`, { id: savedId, title, slug });
   }
 
   // Revalidate public routes

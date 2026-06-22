@@ -1,19 +1,19 @@
 "use client";
 
-import { useState, useEffect, useTransition } from "react";
+import { useState, useEffect, useMemo, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { savePost } from "@/app/admin/posts/actions";
-import { 
-  ArrowLeft, 
-  Save, 
-  Eye, 
-  Edit3, 
-  Plus, 
-  Trash2, 
-  Check, 
-  AlertCircle, 
-  Sparkles, 
+import {
+  ArrowLeft,
+  Save,
+  Eye,
+  Edit3,
+  Plus,
+  Trash2,
+  Check,
+  AlertCircle,
+  Sparkles,
   FileText,
   HelpCircle,
   TrendingUp,
@@ -66,14 +66,14 @@ export default function PostEditor({ post, categories }: PostEditorProps) {
   const [scheduledAt, setScheduledAt] = useState(
     post?.scheduled_at ? new Date(post.scheduled_at).toISOString().slice(0, 16) : ""
   );
-  
+
   // SEO tags
   const [keywords, setKeywords] = useState(post?.seo_keywords?.join(", ") || "");
   const [primaryKeyword, setPrimaryKeyword] = useState("");
 
   // FAQ
   const [faq, setFaq] = useState<FAQItem[]>(post?.faq || []);
-  
+
   // Editor mode: edit vs preview
   const [editorMode, setEditorMode] = useState<"edit" | "preview">("edit");
 
@@ -118,7 +118,7 @@ export default function PostEditor({ post, categories }: PostEditorProps) {
   useEffect(() => {
     const kw = primaryKeyword.toLowerCase();
     const wordCount = content.split(/\s+/).filter(Boolean).length;
-    
+
     const criteria = {
       titleKeyword: kw ? title.toLowerCase().includes(kw) : false,
       metaKeyword: kw ? metaDesc.toLowerCase().includes(kw) : false,
@@ -142,6 +142,37 @@ export default function PostEditor({ post, categories }: PostEditorProps) {
 
     setSeoScore(score);
   }, [title, metaDesc, content, faq, primaryKeyword]);
+
+  const imagePreviewUrl = useMemo(() => {
+    if (!featuredImage) return "";
+    const normalized = featuredImage.trim();
+    if (/^https?:\/\//i.test(normalized)) return normalized;
+    return "";
+  }, [featuredImage]);
+
+  const previewContentHtml = useMemo(() => {
+    if (!content) return "";
+
+    const normalized = content
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;");
+
+    return normalized
+      .replace(/###\s+(.*)/g, "<h3 class='text-lg font-semibold mt-4 mb-2'>$1</h3>")
+      .replace(/##\s+(.*)/g, "<h2 class='text-2xl font-bold mt-6 mb-3'>$1</h2>")
+      .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
+      .replace(/^\s*-\s+(.*)$/gm, "<li class='ml-6 list-disc'>$1</li>")
+      .replace(/^\s*&gt;\s+(.*)$/gm, "<blockquote class='border-l-4 border-primary pl-4 italic my-3'>$1</blockquote>")
+      .split(/\n{2,}/g)
+      .map((block) => {
+        if (block.startsWith("<h2") || block.startsWith("<h3") || block.startsWith("<li") || block.startsWith("<blockquote")) {
+          return block;
+        }
+        return `<p class='mb-4 leading-7 text-zinc-700 dark:text-zinc-300'>${block.replace(/\n/g, "<br/>")}</p>`;
+      })
+      .join("");
+  }, [content]);
 
   const handleAddFaq = () => {
     setFaq([...faq, { question: "", answer: "" }]);
@@ -301,14 +332,13 @@ export default function PostEditor({ post, categories }: PostEditorProps) {
               <label className="text-xs font-bold uppercase tracking-wider text-zinc-450 dark:text-zinc-400">
                 Article Body (Markdown Supported)
               </label>
-              
+
               <div className="flex items-center gap-1 bg-zinc-100 dark:bg-zinc-800 p-0.5 rounded-lg text-xs font-semibold">
                 <button
                   type="button"
                   onClick={() => setEditorMode("edit")}
-                  className={`px-3 py-1 rounded-md flex items-center gap-1 transition-all ${
-                    editorMode === "edit" ? "bg-card text-foreground shadow-sm" : "text-zinc-500 hover:text-zinc-900 dark:hover:text-white"
-                  }`}
+                  className={`px-3 py-1 rounded-md flex items-center gap-1 transition-all ${editorMode === "edit" ? "bg-card text-foreground shadow-sm" : "text-zinc-500 hover:text-zinc-900 dark:hover:text-white"
+                    }`}
                 >
                   <Edit3 className="w-3.5 h-3.5" />
                   <span>Editor</span>
@@ -316,9 +346,8 @@ export default function PostEditor({ post, categories }: PostEditorProps) {
                 <button
                   type="button"
                   onClick={() => setEditorMode("preview")}
-                  className={`px-3 py-1 rounded-md flex items-center gap-1 transition-all ${
-                    editorMode === "preview" ? "bg-card text-foreground shadow-sm" : "text-zinc-500 hover:text-zinc-900 dark:hover:text-white"
-                  }`}
+                  className={`px-3 py-1 rounded-md flex items-center gap-1 transition-all ${editorMode === "preview" ? "bg-card text-foreground shadow-sm" : "text-zinc-500 hover:text-zinc-900 dark:hover:text-white"
+                    }`}
                 >
                   <Eye className="w-3.5 h-3.5" />
                   <span>Preview</span>
@@ -337,26 +366,39 @@ export default function PostEditor({ post, categories }: PostEditorProps) {
               />
             ) : (
               <div className="blog-prose min-h-[350px] p-4 rounded-xl border border-zinc-150 dark:border-zinc-850 bg-zinc-50/50 dark:bg-zinc-900/10 overflow-y-auto">
-                {content ? (
-                  <div
-                    dangerouslySetInnerHTML={{
-                      __html: content
-                        .replace(/## (.*)/g, "<h2 class='text-xl font-bold mt-4 mb-2 border-b pb-1'>$1</h2>")
-                        .replace(/### (.*)/g, "<h3 class='text-lg font-bold mt-3 mb-1'>$1</h3>")
-                        .replace(/\*\*(.*)\*\*/g, "<strong>$1</strong>")
-                        .replace(/^\s*-\s+(.*)/gm, "<li class='list-disc ml-5'>$1</li>")
-                        .replace(/^\s*&gt;\s+(.*)/gm, "<blockquote class='border-l-4 border-primary pl-4 italic my-2'>$1</blockquote>")
-                        .split("\n\n")
-                        .map(p => {
-                          if (p.includes("<h") || p.includes("<li") || p.includes("<bl")) return p;
-                          return `<p class='mb-3'>${p}</p>`;
-                        })
-                        .join("")
-                    }}
-                  />
-                ) : (
-                  <p className="text-zinc-400 italic">No content written yet.</p>
-                )}
+                <div className="space-y-4">
+                  {imagePreviewUrl ? (
+                    <div className="overflow-hidden rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 shadow-sm">
+                      <img
+                        src={imagePreviewUrl}
+                        alt="Featured preview"
+                        className="w-full object-cover max-h-72"
+                        onError={(e) => {
+                          const target = e.currentTarget as HTMLImageElement;
+                          target.src = "";
+                        }}
+                      />
+                      <div className="p-4">
+                        <p className="text-xs text-zinc-500">Featured image preview</p>
+                        <p className="truncate text-sm text-zinc-900 dark:text-zinc-100">{imagePreviewUrl}</p>
+                      </div>
+                    </div>
+                  ) : (
+                    <div className="rounded-3xl border border-dashed border-zinc-200 dark:border-zinc-800 bg-zinc-100 dark:bg-zinc-950/40 p-4 text-sm text-zinc-500">
+                      Entrez une URL d'image valide pour voir sa prévisualisation.
+                    </div>
+                  )}
+
+                  {content ? (
+                    <div
+                      dangerouslySetInnerHTML={{
+                        __html: previewContentHtml,
+                      }}
+                    />
+                  ) : (
+                    <p className="text-zinc-400 italic">No content written yet.</p>
+                  )}
+                </div>
               </div>
             )}
           </div>
