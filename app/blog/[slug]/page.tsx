@@ -43,6 +43,7 @@ async function getPost(slug: string) {
 export async function generateMetadata(props: BlogPostProps): Promise<Metadata> {
   const { slug } = await props.params;
   const post = await getPost(slug);
+  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
 
   if (!post) {
     return {
@@ -50,6 +51,8 @@ export async function generateMetadata(props: BlogPostProps): Promise<Metadata> 
       description: "This life optimization blueprint was not found.",
     };
   }
+
+  const url = `${baseUrl}/blog/${post.slug}`;
 
   return {
     title: `${post.title} | Kernoly Blog`,
@@ -59,7 +62,7 @@ export async function generateMetadata(props: BlogPostProps): Promise<Metadata> 
       title: post.title,
       description: post.meta_description,
       type: "article",
-      url: `/blog/${post.slug}`,
+      url,
       images: post.featured_image ? [{ url: post.featured_image }] : [],
     },
     twitter: {
@@ -67,6 +70,9 @@ export async function generateMetadata(props: BlogPostProps): Promise<Metadata> 
       title: post.title,
       description: post.meta_description,
       images: post.featured_image ? [post.featured_image] : [],
+    },
+    alternates: {
+      canonical: url,
     },
   };
 }

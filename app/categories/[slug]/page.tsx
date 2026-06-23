@@ -160,6 +160,9 @@ export async function generateMetadata(props: CategoryPageProps): Promise<Metada
         title,
         description,
       },
+      alternates: {
+        canonical: url,
+      },
       robots: {
         index: true,
         follow: true,
