@@ -1,4 +1,4 @@
-# Blog AI Life Optimization
+# Kernoly Blog
 
 A modern content and admin platform built with Next.js and Supabase. This project provides a public blog experience with category browsing, article pages and an admin dashboard for content management, analytics, and AI-assisted post generation.
 

@@ -5,7 +5,7 @@ Je vais te le structurer comme un vrai document que tu peux donner à une IA dé
 
 # 📄 CAHIER DES CHARGES COMPLET
 
-## 🌐 Projet : Blog “AI Life Optimization”
+## 🌐 Projet : Kernoly Blog 
 
 ---
 
