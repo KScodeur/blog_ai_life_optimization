@@ -9,6 +9,14 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  redirects: async () => [
+    {
+      source: "/:path*",
+      has: [{ type: "host", value: "www.kernoly.com" }],
+      destination: "https://kernoly.com/:path*",
+      permanent: true,
+    },
+  ],
   // Disable verbose logging in production to protect sensitive data
   logging: {
     fetches: {
