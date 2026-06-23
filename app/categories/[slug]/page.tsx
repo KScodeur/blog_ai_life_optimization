@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Metadata } from "next";
 import { ChevronRight, Cpu, Coins, GraduationCap, BookOpen } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import ArticleCard from "@/components/ArticleCard";
@@ -127,4 +128,44 @@ export default async function CategoryPage(props: CategoryPageProps) {
       </section>
     </div>
   );
+}
+
+// Dynamic metadata for category pages: set title, description, canonical and robots
+export async function generateMetadata(props: CategoryPageProps): Promise<Metadata> {
+  const { slug } = await props.params;
+  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+
+  try {
+    const supabase = await (await import("@/lib/supabase/server")).createClient({ useCookies: false });
+    const { data: catData } = await supabase.from("categories").select("name, description").eq("slug", slug).single();
+
+    if (!catData) {
+      return { title: `Catégorie | Kernoly Blog` };
+    }
+
+    const title = `${catData.name} | Kernoly Blog`;
+    const description = catData.description || `Guides et articles pour ${catData.name}.`;
+    const url = `${baseUrl}/categories/${slug}`;
+
+    return {
+      title,
+      description,
+      openGraph: {
+        title,
+        description,
+        url,
+        siteName: "Kernoly Blog",
+      },
+      twitter: {
+        title,
+        description,
+      },
+      robots: {
+        index: true,
+        follow: true,
+      },
+    };
+  } catch (err) {
+    return { title: `Catégorie | Kernoly Blog` };
+  }
 }
