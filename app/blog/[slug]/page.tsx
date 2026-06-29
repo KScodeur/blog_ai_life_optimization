@@ -45,14 +45,25 @@ async function getRelatedPosts(categoryId: string, currentSlug: string) {
 
   const { data } = await supabase
     .from("posts")
-    .select("id, title, slug, meta_description, featured_image, category_id, category:categories(*), read_time_minutes, views_count, published_at")
+    .select("id, title, slug, meta_description, featured_image, category_id, category:categories(*), read_time_minutes, views_count, published_at, scheduled_at")
     .eq("category_id", categoryId)
     .neq("slug", currentSlug)
     .eq("status", "published")
     .order("published_at", { ascending: false })
-    .limit(3);
+    .limit(3) as any;
 
-  return data || [];
+  return (data || []) as Array<{
+    id: string;
+    title: string;
+    slug: string;
+    meta_description: string;
+    featured_image: string | null;
+    category: { name: string; slug: string; color: string; icon: string } | null;
+    read_time_minutes: number;
+    views_count: number;
+    published_at: string | null;
+    scheduled_at: string | null;
+  }>;
 }
 
 // Next.js 16 dynamic metadata builder
@@ -275,7 +286,7 @@ export default async function BlogPostPage(props: BlogPostProps) {
       <div className="fixed top-16 left-0 right-0 h-1 bg-zinc-200 dark:bg-zinc-700 z-50">
         <div
           id="reading-progress"
-          className="h-full bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 w-0 transition-all duration-75"
+          className="h-full bg-linear-to-r from-indigo-500 via-purple-500 to-pink-500 w-0 transition-all duration-75"
         />
       </div>
 
