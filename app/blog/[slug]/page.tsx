@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, Calendar, Clock, Eye, Cpu, Coins, GraduationCap, BookOpen } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import { formatDate } from "@/lib/utils";
+import ArticleCard from "@/components/ArticleCard";
 import FAQClient from "@/components/FAQClient";
 import AnalyticsTracker from "@/components/AnalyticsTracker";
 import { Metadata } from "next";
@@ -37,6 +38,21 @@ async function getPost(slug: string) {
   }
 
   return null;
+}
+
+async function getRelatedPosts(categoryId: string, currentSlug: string) {
+  const supabase = await createClient();
+
+  const { data } = await supabase
+    .from("posts")
+    .select("id, title, slug, meta_description, featured_image, category_id, category:categories(*), read_time_minutes, views_count, published_at")
+    .eq("category_id", categoryId)
+    .neq("slug", currentSlug)
+    .eq("status", "published")
+    .order("published_at", { ascending: false })
+    .limit(3);
+
+  return data || [];
 }
 
 // Next.js 16 dynamic metadata builder
@@ -188,6 +204,9 @@ export default async function BlogPostPage(props: BlogPostProps) {
     notFound();
   }
 
+  const categoryId = post.category_id || post.category?.id || null;
+  const relatedPosts = categoryId ? await getRelatedPosts(categoryId, post.slug) : [];
+
   const getCategoryColor = (colorName: string) => {
     switch (colorName) {
       case "emerald":
@@ -261,23 +280,44 @@ export default async function BlogPostPage(props: BlogPostProps) {
       </div>
 
       <div className="max-w-4xl w-full px-4 sm:px-6 lg:px-8 py-12 space-y-8">
-        {/* Back Link */}
-        <Link
-          href="/"
-          className="inline-flex items-center gap-1.5 text-sm text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white transition-colors"
-        >
-          <ArrowLeft className="w-4 h-4" />
-          <span>Retour aux plans</span>
-        </Link>
+        <div className="space-y-3">
+          <Link
+            href="/"
+            className="inline-flex items-center gap-1.5 text-sm text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white transition-colors"
+          >
+            <ArrowLeft className="w-4 h-4" />
+            <span>Retour aux plans</span>
+          </Link>
+
+          <div className="flex flex-wrap items-center gap-2 text-sm text-zinc-500 dark:text-zinc-400">
+            <Link href="/" className="hover:text-indigo-600 transition-colors">
+              Accueil
+            </Link>
+            <span>→</span>
+            {post.category ? (
+              <Link
+                href={`/categories/${post.category.slug}`}
+                className="hover:text-indigo-600 transition-colors"
+              >
+                {post.category.name}
+              </Link>
+            ) : (
+              <span>Article</span>
+            )}
+          </div>
+        </div>
 
         {/* Heading metadata */}
         <div className="space-y-4">
           <div className="flex items-center gap-2">
             {post.category && (
-              <span className={`inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-semibold border ${getCategoryColor(post.category.color)}`}>
+              <Link
+                href={`/categories/${post.category.slug}`}
+                className={`inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-semibold border ${getCategoryColor(post.category.color)}`}
+              >
                 {getCategoryIcon(post.category.icon)}
                 {post.category.name}
-              </span>
+              </Link>
             )}
             <span className="text-zinc-450 text-xs flex items-center gap-1">
               <Clock className="w-3.5 h-3.5" />
@@ -321,6 +361,27 @@ export default async function BlogPostPage(props: BlogPostProps) {
           className="blog-prose w-full animate-fade-in"
           dangerouslySetInnerHTML={{ __html: htmlContent }}
         />
+
+        {relatedPosts.length > 0 && (
+          <section className="rounded-3xl border border-zinc-200 dark:border-zinc-700 bg-white/90 dark:bg-zinc-950/90 p-6">
+            <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+              <div>
+                <p className="text-sm font-semibold uppercase tracking-[0.2em] text-zinc-500 dark:text-zinc-400">
+                  Découvrez aussi
+                </p>
+                <h2 className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">
+                  Articles similaires
+                </h2>
+              </div>
+            </div>
+
+            <div className="grid gap-5 md:grid-cols-3">
+              {relatedPosts.map((related) => (
+                <ArticleCard key={related.id} post={related} />
+              ))}
+            </div>
+          </section>
+        )}
 
         {/* FAQ Section */}
         {post.faq && post.faq.length > 0 && (
